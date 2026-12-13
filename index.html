@@ -65,16 +65,16 @@
 </head>
 <body class="min-h-screen antialiased selection:bg-slate-200 selection:text-slate-900">
 
-  <!-- Toast Notification Banner -->
+  <!-- Toast Banner -->
   <div id="toast-banner" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-slate-800 text-white text-xs font-medium px-4 py-3 rounded-xl shadow-lg" role="status" aria-live="polite"></div>
 
-  <!-- Main Container -->
+  <!-- Main Wrapper -->
   <div class="max-w-5xl mx-auto px-3.5 sm:px-6 py-4 sm:py-6 space-y-4">
 
-    <!-- Top Dashboard Header -->
+    <!-- Top Dashboard Card -->
     <header class="bg-surface border border-borderSubtle rounded-2xl p-4 sm:p-5 shadow-2xs space-y-4">
-      <!-- Title & Controls Row -->
-      <div class="flex flex-wrap items-center justify-between gap-2.5">
+      <!-- Title & Action Row -->
+      <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2">
           <h1 class="text-base sm:text-lg font-bold tracking-tight text-inkPrimary">
             2027 세무직 플래너 · 12월 완강 &amp; 자동 복습
@@ -86,7 +86,7 @@
 
         <div class="flex flex-wrap items-center gap-1.5">
           <!-- Playback Speed Selector -->
-          <div class="inline-flex items-center p-0.5 rounded-lg bg-canvas border border-borderSubtle" role="group" aria-label="배속 선택">
+          <div class="inline-flex items-center p-0.5 rounded-lg bg-canvas border border-borderSubtle mr-0.5" role="group" aria-label="배속 선택">
             <button type="button" data-speed="1.0" class="speed-btn px-2 py-1 rounded-md text-[11px] font-semibold tabular-nums transition-colors">1.0x</button>
             <button type="button" data-speed="1.2" class="speed-btn px-2 py-1 rounded-md text-[11px] font-semibold tabular-nums transition-colors">1.2x</button>
             <button type="button" data-speed="1.4" class="speed-btn px-2 py-1 rounded-md text-[11px] font-semibold tabular-nums transition-colors">1.4x</button>
@@ -109,7 +109,7 @@
         </div>
       </div>
 
-      <!-- 4-Card Summary Grid -->
+      <!-- D-Day & Overall Progress Grid -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
         <!-- Exam D-Day -->
         <div class="bg-slate-800 text-white rounded-xl p-3.5 flex items-center justify-between">
@@ -133,21 +133,21 @@
         <div class="bg-canvas border border-borderSubtle rounded-xl p-3.5 flex flex-col justify-between">
           <div class="flex items-center justify-between">
             <span class="text-[11px] font-semibold text-inkSecondary">전체 인강 완강률</span>
-            <span id="overall-lec-pct" class="text-xs font-bold text-indigo-700 tabular-nums">34%</span>
+            <span id="overall-lec-pct" class="text-xs font-bold text-indigo-700 tabular-nums">33%</span>
           </div>
           <div class="mt-1">
             <div class="flex items-baseline gap-1 tabular-nums">
               <span id="overall-lec-done" class="text-lg font-bold text-inkPrimary">73</span>
-              <span class="text-xs text-inkMuted">/ <span id="overall-lec-total">213</span>강</span>
+              <span class="text-xs text-inkMuted">/ <span id="overall-lec-total">222</span>강</span>
             </div>
-            <div id="overall-lec-rem" class="text-[11px] text-inkMuted tabular-nums">잔여 140강</div>
+            <div id="overall-lec-rem" class="text-[11px] text-inkMuted tabular-nums">잔여 149강 · 계산중</div>
           </div>
           <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden mt-2">
-            <div id="overall-lec-bar" class="h-full bg-indigo-600 rounded-full transition-all duration-200" style="width: 34%"></div>
+            <div id="overall-lec-bar" class="h-full bg-indigo-600 rounded-full transition-all duration-200" style="width: 33%"></div>
           </div>
         </div>
 
-        <!-- Review & Completed Days Summary -->
+        <!-- Review & Pure Study Summary -->
         <div class="bg-canvas border border-borderSubtle rounded-xl p-3.5 flex flex-col justify-between">
           <div class="flex items-center justify-between">
             <span class="text-[11px] font-semibold text-inkSecondary">망각곡선 복습 · 완주일</span>
@@ -163,7 +163,7 @@
                 완주 <span id="completed-days-num">0</span>/18일
               </div>
             </div>
-            <div id="dec-logged-summary" class="text-[11px] text-inkMuted tabular-nums">12월 신규 수강 0 / 140강</div>
+            <div id="dec-logged-summary" class="text-[11px] text-inkMuted tabular-nums">12월 신규 수강 0 / 149강</div>
           </div>
           <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden mt-2">
             <div id="review-progress-bar" class="h-full bg-sage rounded-full transition-all duration-200" style="width: 0%"></div>
@@ -171,26 +171,21 @@
         </div>
       </div>
 
-      <!-- Collapsible Baseline Editor Drawer -->
+      <!-- Optional Baseline Editor Drawer -->
       <div id="baseline-editor-panel" class="hidden bg-canvas border border-borderSubtle rounded-xl p-3.5 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-1">
-          <span class="text-xs font-bold text-inkPrimary">기준 진도 설정 (5개 인강 · 심슨보카 · 국어 논리 75제)</span>
-          <span class="text-[11px] text-inkMuted">수정 즉시 모든 날짜의 강 번호, 러닝타임, 회독 범위가 재계산됩니다</span>
+          <span class="text-xs font-bold text-inkPrimary">기준 진도 및 회독 목표 설정</span>
+          <span class="text-[11px] text-inkMuted">수정 즉시 날짜별 강 번호·회독 범위와 잔여 시간이 재계산됩니다</span>
         </div>
         <div id="baseline-inputs-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2">
           <!-- Rendered by JS -->
         </div>
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-2.5">
-          <div id="voca-baseline-box" class="bg-white border border-emerald-200/80 rounded-xl p-3 flex flex-wrap items-center justify-between gap-2.5">
-            <!-- Rendered by JS -->
-          </div>
-          <div id="logic-baseline-box" class="bg-white border border-amber-200/80 rounded-xl p-3 flex flex-wrap items-center justify-between gap-2.5">
-            <!-- Rendered by JS -->
-          </div>
+        <div id="extra-baseline-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1 border-t border-borderSubtle/70">
+          <!-- Voca & Logic baseline inputs rendered by JS -->
         </div>
       </div>
 
-      <!-- Progress Breakdown Bars (5 Courses + 심슨보카 + 국어 논리) -->
+      <!-- 5 Courses + Voca + Logic Progress Breakdown Bars -->
       <div id="courses-breakdown-list" class="bg-canvas/70 border border-borderSubtle rounded-xl p-3.5 space-y-3">
         <!-- Rendered by JS -->
       </div>
@@ -220,14 +215,14 @@
       </div>
     </header>
 
-    <!-- Daily Cards Feed -->
+    <!-- Daily Cards Container -->
     <main id="cards-feed" class="space-y-4" aria-live="polite">
       <!-- Rendered dynamically -->
     </main>
 
     <!-- Footer -->
     <footer class="text-center text-[11px] text-inkMuted py-4">
-      5개 인강 실제 강별 러닝타임(배속 환산), 미수강 이월/취소, 심슨보카(48 Day · 하루 2 Day), 국어 논리 75제(하루 최소 5문제+) 및 +1·+4·+7·+14·+30일 자동 복습이 통합 관리됩니다.
+      기출플러스 39~92강 &amp; 세단기 26강 공단기 공식 소제목·실제 분 반영 · 밀린 인강 자동 이월 · 심슨보카(48 Day) &amp; 국어 논리(75제) 회독 · +1·+4·+7·+14·+30일 자동 복습
     </footer>
   </div>
 
@@ -237,7 +232,7 @@
       <div>
         <h3 id="reset-modal-title" class="text-base font-bold text-inkPrimary">모든 기록을 초기화할까요?</h3>
         <p class="text-xs text-inkSecondary mt-1.5 leading-relaxed">
-          인강 체크, 이월 내역, 심슨보카·국어 논리 기록 및 자동 복습 항목이 모두 삭제되고 초기 기준(73/213강 · 심슨보카 3회독 4Day · 국어 논리 1회독 0문제)으로 복원됩니다.
+          체크 내역, 이월 상태, 보카·논리 기록, 등록한 복습 단원이 모두 삭제되고 초기 기준 진도(73/222강 · 보카 3회독 4 Day · 논리 1회독 0문제)로 복원됩니다.
         </p>
       </div>
       <div class="flex items-center justify-end gap-2">
@@ -249,11 +244,19 @@
 
   <script>
     (function () {
-      const STORAGE_KEY = 'tax_exam_tracker_2026_v5';
-      const LEGACY_KEYS = ['tax_exam_tracker_2026_v4', 'tax_exam_tracker_2026_v3'];
+      const STORAGE_KEY = 'tax_exam_tracker_2026_v4';
+      const LEGACY_STORAGE_KEYS = ['tax_exam_tracker_2026_v3'];
       const REVIEW_INTERVALS = [1, 4, 7, 14, 30];
 
-      // 5 Lecture Courses with Exact Per-Lecture 1.0x Running Times (minutes)
+      // Safe integer helper (prevents any NaN from legacy or malformed inputs)
+      function safeInt(val, fallback, min = 0, max = 9999) {
+        const n = Number(val);
+        if (!Number.isFinite(n)) return fallback;
+        const r = Math.trunc(n);
+        return Math.min(max, Math.max(min, r));
+      }
+
+      // Course definitions (이진욱 세단기 updated to 26강 with official 공단기 subtitles & exact running times)
       const COURSE_DEFS = [
         {
           id: 'acc_gichul',
@@ -265,13 +268,107 @@
             65, 60, 58, 62, 55, 64, 59, 61, 57, 63,
             60, 56, 62, 58, 65, 61, 59, 64, 57, 60,
             62, 58, 63, 59, 61, 56, 64, 60, 58, 62,
-            59, 63, 57, 61, 60, 58, 62, 66, 89, 59,
-            55, 62, 68, 112, 52, 58, 65, 99, 50, 55,
-            60, 56, 91, 46, 58, 62, 88, 54, 47, 52,
-            59, 49, 44, 41, 36, 12, 31, 28, 34, 39,
-            26, 29, 29, 33, 27, 12, 35, 32, 29, 38,
-            31, 24, 3, 34, 36, 28, 31, 35, 37, 33,
-            36, 25
+            59, 63, 57, 61, 60, 58, 62, 66, 89, 53,
+            62, 57, 33, 112, 81, 56, 48, 99, 61, 56,
+            63, 48, 91, 60, 62, 74, 88, 32, 43, 29,
+            48, 31, 53, 74, 30, 12, 76, 25, 35, 30,
+            13, 29, 47, 60, 36, 12, 19, 16, 16, 38,
+            25, 60, 3, 22, 17, 41, 31, 25, 37, 33,
+            17, 39
+          ],
+          lectureTitles: [
+            '',
+            '',
+            '',
+            '',
+            '',
+            '',
+            '',
+            '',
+            '',
+            '',
+            '',
+            '',
+            '',
+            '',
+            '',
+            '',
+            '',
+            '',
+            '',
+            '',
+            '',
+            '',
+            '',
+            '',
+            '',
+            '',
+            '',
+            '',
+            '',
+            '',
+            '',
+            '',
+            '',
+            '',
+            '',
+            '',
+            '',
+            '',
+            '[오진다] 12장. 금융부채 p.159~168',
+            '[기출+] 10장. 금융부채 1.분류~4.할증발행(1~22번) p.208~213',
+            '[기출+] 10장. 금융부채 5.이자비용~9.비교(23~48번) p.214~221',
+            '[오진다] 13장. 충당부채 p.170~180',
+            '[기출+] 11장. 충당부채 (1~22번) p.224~229',
+            '[오진다] 14장. 자본 p.181~193',
+            '[기출+] 12장. 자본 1.재무제표~7.유상감자(1~41번) p.232~244',
+            '[기출+] 12장. 자본 8.자기주식~10.서술형(42~72번) p.244~251',
+            '[기출+] 12장. 자본 11.계산형~14.이익잉여금(73~85번) p.251~255',
+            '[오진다] 15장. 수익인식 p.194~208',
+            '[기출+] 13장. 수익인식 1.이론형~4.상품권(1~26번) p.258~266',
+            '[오진다] 16장. 건설계약 p.209~213',
+            '[기출+] 14장. 건설계약 (1~15번) p.270~275',
+            '[오진다] 17장. 회계변경과 오류수정 p.214~222',
+            '[기출+] 15장. 회계변경과 오류수정 (1~36번) p.278~288',
+            '[오진다] 18장. 현금흐름표 (1)의의~(3)직접법 p.224~230',
+            '[오진다] 18장. 현금흐름표 (3)간접법~⑤재무활동 p.231~235',
+            '[기출+] 16장. 현금흐름표 1.서술형~4.전환(1~30번) p.292~299',
+            '[기출+] 16장. 현금흐름표 5.직접법~6.간접법(31~53번) p.300~306',
+            '[기출+] 16장. 현금흐름표 7.간접법 특수형(56번) p.307~308',
+            '[기출+] 16장. 현금흐름표 8.투자활동~9.재무활동(57~66번) p.308~311',
+            '[오진다] 19장. 주당이익 p.236~239',
+            '[기출+] 17장. 주당이익 1.주식수~4.특수형(1~19번) p.314~319',
+            '[오진다] 20장. 재무비율 p.240~241',
+            '[기출+] 18장. 재무비율 1.유동비율(1~18번) p.322~325',
+            '[기출+] 18장. 재무비율 2.ROA·ROE~4.복합형(19~46번) p.326~333',
+            '[오진다] 원가 1장. 원가관리회계의 기초 p.268~271',
+            '[기출+] 원가 1장. 기초 1.서술형(1~11번) p.366~367',
+            '[기출+] 원가 1장. 기초 2.계산형~5.예산(12~41번) p.368~376',
+            '[오진다] 원가 2장. 원가배분 p.274~277',
+            '[기출+] 원가 2장. 원가배분 1.서술형~5.이중배분율(1~18번) p.380~386',
+            '[오진다] 원가 3장. 개별원가 p.279~281',
+            '[기출+] 원가 3장. 개별원가 1.실제개별원가(1~4번) p.390~391',
+            '[기출+] 원가 3장. 개별원가 2.배부·차이~3.배부차이조정(5~24번) p.391~396',
+            '[오진다] 원가 4장. 종합원가계산 p.283~287',
+            '[기출+] 원가 4장. 종합원가 1.서술형~4.선입선출(1~24번) p.401~405',
+            '[기출+] 원가 4장. 종합원가 5.비교~6.공손(25~36번) p.406~409',
+            '[오진다] 원가 5장. 활동기준원가계산 p.288~289',
+            '[기출+] 원가 5장. 활동기준원가계산 (1~9번) p.412~414',
+            '[오진다] 원가 6장. 결합원가의 배분 p.290~291',
+            '[기출+] 원가 6장. 결합원가 1.분리점 판매가치법(1~3번) p.418~419',
+            '[기출+] 원가 6장. 결합원가의 배분 (후반)',
+            '[오진다] 원가 7장. 변동원가계산 p.292~294',
+            '[기출+] 원가 7장. 변동원가 1.서술형~4.초변동이익차이(1~21번) p.424~430',
+            '[오진다] 원가 8장. 원가추정 p.297',
+            '[기출+] 원가 8장. 원가추정 1.원가함수~3.학습모형(1~10번) p.434~437',
+            '[오진다] 원가 9장. CVP분석 p.298~299',
+            '[기출+] 원가 9장. CVP분석 1.손익분기점~3.세후목표이익(1~22번) p.440~444',
+            '[기출+] 원가 9장. CVP분석 (후반)',
+            '[오진다] 원가 10장. 표준원가 p.300~303',
+            '[기출+] 원가 10장. 표준원가 1.직접재료~2.직접노무(1~14번) p.452~455',
+            '[기출+] 원가 10장. 표준원가 (후반)',
+            '[오진다] 원가 11장. 관련원가와 의사결정 p.304',
+            '[기출+] 원가 11장. 관련원가 1.특별주문~2.기회비용(1~10번) p.462~465 (완강)'
           ],
           badgeBg: 'bg-blue-50 text-blue-700 border-blue-200',
           barColor: 'bg-blue-600',
@@ -291,6 +388,7 @@
             61, 58, 63, 54, 60, 56, 62, 59, 64, 55,
             57, 53, 58, 52
           ],
+          lectureTitles: [],
           badgeBg: 'bg-purple-50 text-purple-700 border-purple-200',
           barColor: 'bg-indigo-500',
           postCompleteNote: '일요일 정산(휴강)'
@@ -300,10 +398,41 @@
           subject: '세법',
           name: '이진욱 세단기',
           defaultDone: 2,
-          defaultTotal: 17,
+          defaultTotal: 26,
+          // Exact 1.0x minutes from 공단기 (435876, 1~26강, rounded from mm:ss)
           lectureMins: [
-            64, 100, 62, 58, 66, 61, 59, 67, 55, 44,
-            80, 63, 45, 64, 61, 65, 59
+            73, 100, 57, 69, 71, 71, 54, 63, 72, 44,
+            80, 59, 45, 58, 54, 56, 48, 52, 77, 61,
+            58, 64, 60, 58, 53, 51
+          ],
+          // Exact official subtitles from 공단기 (435876, 1~26강)
+          lectureTitles: [
+            '국세기본법 총론 (1번~) p.14',
+            '국세기본법 총론 (11번~) p.20',
+            '국세부과와 세법적용 (1번~) p.32',
+            '국세부과와 세법적용 (11번~) p.38',
+            '납세의무 (13번~) p.48',
+            '조세채권의 보전 (1번~) p.61',
+            '조세채권의 보전 (16번~) p.70',
+            '조세채권의 보전 (36번~) p.81',
+            '과세 및 환급 (11번~) p.90',
+            '과세 및 환급 (27번~) p.100',
+            '조세불복제도 p.110',
+            '납세자의 권리 및 보칙 (1번~) p.125',
+            '납세자의 권리 및 보칙 (21번~) p.136',
+            '국세징수법 총칙 및 보칙 p.154',
+            '임의적 징수절차 (1번~) p.167',
+            '임의적 징수절차 (21번~) p.179',
+            '강제적 징수절차 (21번~) p.197',
+            '부가가치세법 총론 (1번~) p.212',
+            '부가가치세법 총론 (14번~) p.220',
+            '과세거래 (11번~) p.232',
+            '영세율 및 면세 p.244',
+            '과세표준과 매출세액 계산 (1번~) p.255',
+            '과세표준과 매출세액 계산 (22번~) p.267',
+            '과세표준과 매출세액 계산 (36번~) p.276',
+            '매입세액의 계산 (11번~) p.290',
+            '부가가치세의 납세절차 (6번~) p.303'
           ],
           badgeBg: 'bg-purple-50 text-purple-700 border-purple-200',
           barColor: 'bg-violet-500',
@@ -321,6 +450,7 @@
             30, 48, 39, 34, 36, 33, 43, 35, 33, 35,
             33
           ],
+          lectureTitles: [],
           badgeBg: 'bg-emerald-50 text-emerald-700 border-emerald-200',
           barColor: 'bg-emerald-600',
           postCompleteNote: '완강 완료 · 문법 2회독'
@@ -335,6 +465,7 @@
             62, 58, 65, 61, 64, 59, 111, 68, 63, 59,
             73, 55, 64, 52, 66, 61, 58, 59, 61
           ],
+          lectureTitles: [],
           badgeBg: 'bg-emerald-50 text-emerald-700 border-emerald-200',
           barColor: 'bg-teal-600',
           postCompleteNote: '완강 완료 · 독해300제'
@@ -345,20 +476,6 @@
         const sum = c.lectureMins.reduce((a, b) => a + b, 0);
         c.fallbackRawMin = Math.round(sum / c.lectureMins.length);
       });
-
-      const DEFAULT_VOCA_BASELINE = {
-        round: 3,
-        done: 4,
-        total: 48,
-        dailyTarget: 2
-      };
-
-      const DEFAULT_LOGIC_BASELINE = {
-        round: 1,
-        done: 0,
-        total: 75,
-        dailyMin: 5
-      };
 
       const SUBJECT_TAG_STYLES = {
         '회계': 'bg-blue-50 text-blue-700 border-blue-200',
@@ -375,6 +492,14 @@
         return course.fallbackRawMin;
       }
 
+      function getLectureTitle(course, lecNum1Based) {
+        const idx = lecNum1Based - 1;
+        if (Array.isArray(course.lectureTitles) && idx >= 0 && idx < course.lectureTitles.length) {
+          return course.lectureTitles[idx] || '';
+        }
+        return '';
+      }
+
       function applySpeed(rawMinutes, speed) {
         return rawMinutes / (speed || 1.4);
       }
@@ -383,7 +508,7 @@
         return `${Number(speed).toFixed(1)}x`;
       }
 
-      // Date Helpers
+      // Date helpers
       function parseLocalDate(dateStr) {
         const [y, m, d] = dateStr.split('-').map(Number);
         return new Date(y, m - 1, d);
@@ -422,7 +547,14 @@
         return `${h}시간 ${m}분`;
       }
 
-      // Build Dec 14..31 (18 days)
+      // Build Dec 14..31 schedule (18 days)
+      // Sums:
+      // acc_gichul: 18 * 3 = 54 (39~92강)
+      // tax_separi: 16 * 3 = 48 (7~54강, 0 on Sun Dec 20 & Dec 27)
+      // tax_sedangi: 12 * 1 (Dec 14..25) + 6 * 2 (Dec 26..31) = 24 (3~26강)
+      // eng_grammar: 12 * 1 = 12 (20~31강, Dec 14..25)
+      // eng_reading: 11 * 1 = 11 (9~19강, Dec 14..24)
+      // Grand Total Remaining: 54 + 48 + 24 + 12 + 11 = 149 lectures!
       const DEC_DATES = [];
       for (let d = 14; d <= 31; d++) {
         const dateStr = `2026-12-${String(d).padStart(2, '0')}`;
@@ -430,10 +562,10 @@
         const isSunday = dow === '일';
         const week = d <= 20 ? 'w1' : d <= 27 ? 'w2' : 'w3';
 
-        const defaultTargets = {
+        const targets = {
           acc_gichul: 3,
           tax_separi: isSunday ? 0 : 3,
-          tax_sedangi: d <= 28 ? 1 : 0,
+          tax_sedangi: d <= 25 ? 1 : 2,
           eng_grammar: d <= 25 ? 1 : 0,
           eng_reading: d <= 24 ? 1 : 0
         };
@@ -446,7 +578,7 @@
         }
 
         const routines = [
-          { key: 'kor', tag: '국어', label: '국어 루틴 · 1일1독 / 매일국어 / 논리 (50분 상한 엄수)' },
+          { key: 'kor', tag: '국어', label: '국어 루틴 · 1일1독 / 매일국어 (논리 별도 체크 · 50분 상한)' },
           { key: 'engSelf', tag: '영어', label: engRoutineLabel },
           { key: 'accSelf', tag: '회계 순공', label: '회계 문제풀이 · 당일 기출플러스 유형 해설 가리고 재풀이' },
           { key: 'taxSelf', tag: '세법 순공', label: '세법 문제풀이 · 당일 세파리 진도분 세단기 기출 선풀이' },
@@ -461,12 +593,12 @@
           isSunday,
           isFinalDec: d === 31,
           week,
-          defaultTargets,
+          targets,
           routines
         });
       }
 
-      // Build Jan 1..31 (31 days)
+      // Build Jan 1..31, 2027 dates
       const JAN_DATES = [];
       for (let d = 1; d <= 31; d++) {
         const dateStr = `2027-01-${String(d).padStart(2, '0')}`;
@@ -479,11 +611,14 @@
         });
       }
 
-      const ALL_TRACKER_DATES = [
-        ...DEC_DATES.map((x) => x.date),
-        ...JAN_DATES.map((x) => x.date)
-      ];
-      const VALID_DATE_SET = new Set(ALL_TRACKER_DATES);
+      const ALL_DATES = [...DEC_DATES.map((x) => x.date), ...JAN_DATES.map((x) => x.date)];
+      const VALID_DATE_SET = new Set(ALL_DATES);
+
+      function createEmptyCourseMap() {
+        const map = {};
+        COURSE_DEFS.forEach((c) => { map[c.id] = 0; });
+        return map;
+      }
 
       function createDefaultState() {
         const baselines = {};
@@ -492,18 +627,10 @@
         });
 
         const decDays = {};
-        const customTargets = {};
-        const carryCounts = {};
-
+        const carryOvers = {};
         DEC_DATES.forEach((meta) => {
           decDays[meta.date] = {
-            lectures: {
-              acc_gichul: 0,
-              tax_separi: 0,
-              tax_sedangi: 0,
-              eng_grammar: 0,
-              eng_reading: 0
-            },
+            lectures: createEmptyCourseMap(),
             routines: {
               kor: false,
               engSelf: false,
@@ -512,118 +639,103 @@
               nightRecall: false
             }
           };
-          customTargets[meta.date] = { ...meta.defaultTargets };
-          carryCounts[meta.date] = {
-            acc_gichul: 0,
-            tax_separi: 0,
-            tax_sedangi: 0,
-            eng_grammar: 0,
-            eng_reading: 0
-          };
+          carryOvers[meta.date] = createEmptyCourseMap();
+        });
+
+        const vocaDays = {};
+        const logicDays = {};
+        ALL_DATES.forEach((dt) => {
+          vocaDays[dt] = 0;
+          logicDays[dt] = 0;
         });
 
         return {
           speed: 1.4,
           baselines,
-          vocaBaseline: { ...DEFAULT_VOCA_BASELINE },
-          vocaLogged: {}, // { '2026-12-14': 2, ... }
-          logicBaseline: { ...DEFAULT_LOGIC_BASELINE },
-          logicLogged: {}, // { '2026-12-14': 5, ... }
-          customTargets,
-          carryCounts,
-          carryRecords: {}, // { '2026-12-14': { acc_gichul: 1, ... } } for clean revert
+          vocaBase: { round: 3, done: 4, total: 48, dailyTarget: 2 },
+          logicBase: { round: 1, done: 0, total: 75, dailyMin: 5 },
           activeTab: 'dec',
           filter: 'all',
           decDays,
+          carryOvers,
+          vocaDays,
+          logicDays,
           topics: [],
           reviews: []
         };
       }
 
-      function normalizeParsedState(parsed) {
+      function sanitizeState(parsed) {
         const def = createDefaultState();
+        if (!parsed || typeof parsed !== 'object') return def;
 
         const baselines = { ...def.baselines };
-        if (parsed.baselines) {
+        if (parsed.baselines && typeof parsed.baselines === 'object') {
           COURSE_DEFS.forEach((c) => {
-            if (parsed.baselines[c.id]) {
-              baselines[c.id] = {
-                done: Math.max(0, Number(parsed.baselines[c.id].done) ?? c.defaultDone),
-                total: Math.max(1, Number(parsed.baselines[c.id].total) || c.defaultTotal)
-              };
+            const b = parsed.baselines[c.id];
+            if (b && typeof b === 'object') {
+              let total = safeInt(b.total, c.defaultTotal, 1, 500);
+              // Auto-upgrade legacy tax_sedangi 17강 -> 26강
+              if (c.id === 'tax_sedangi' && total === 17) {
+                total = 26;
+              }
+              const done = safeInt(b.done, c.defaultDone, 0, total);
+              baselines[c.id] = { done, total };
             }
           });
         }
 
-        const vb = parsed.vocaBaseline || {};
-        const vocaBaseline = {
-          round: Math.max(1, Number(vb.round) || DEFAULT_VOCA_BASELINE.round),
-          done: Math.max(0, Number(vb.done ?? vb.doneDay) ?? DEFAULT_VOCA_BASELINE.done),
-          total: Math.max(1, Number(vb.total ?? vb.totalDays) || DEFAULT_VOCA_BASELINE.total),
-          dailyTarget: Math.max(1, Math.min(10, Number(vb.dailyTarget ?? vb.dailyPace) || DEFAULT_VOCA_BASELINE.dailyTarget))
+        const pv = parsed.vocaBase && typeof parsed.vocaBase === 'object' ? parsed.vocaBase : {};
+        const vocaTotal = safeInt(pv.total, def.vocaBase.total, 1, 365);
+        const vocaBase = {
+          round: safeInt(pv.round, def.vocaBase.round, 1, 99),
+          done: safeInt(pv.done, def.vocaBase.done, 0, vocaTotal),
+          total: vocaTotal,
+          dailyTarget: safeInt(pv.dailyTarget, def.vocaBase.dailyTarget, 1, 20)
         };
 
-        const lb = parsed.logicBaseline || {};
-        const logicBaseline = {
-          round: Math.max(1, Number(lb.round) || DEFAULT_LOGIC_BASELINE.round),
-          done: Math.max(0, Number(lb.done) ?? DEFAULT_LOGIC_BASELINE.done),
-          total: Math.max(1, Number(lb.total) || DEFAULT_LOGIC_BASELINE.total),
-          dailyMin: Math.max(1, Math.min(50, Number(lb.dailyMin) || DEFAULT_LOGIC_BASELINE.dailyMin))
+        const pl = parsed.logicBase && typeof parsed.logicBase === 'object' ? parsed.logicBase : {};
+        const logicTotal = safeInt(pl.total, def.logicBase.total, 1, 1000);
+        const logicBase = {
+          round: safeInt(pl.round, def.logicBase.round, 1, 99),
+          done: safeInt(pl.done, def.logicBase.done, 0, logicTotal),
+          total: logicTotal,
+          dailyMin: safeInt(pl.dailyMin, def.logicBase.dailyMin, 1, 50)
         };
-
-        const vocaLogged = {};
-        if (parsed.vocaLogged && typeof parsed.vocaLogged === 'object') {
-          Object.keys(parsed.vocaLogged).forEach((k) => {
-            vocaLogged[k] = Math.max(0, Number(parsed.vocaLogged[k]) || 0);
-          });
-        } else if (parsed.vocaChecks && typeof parsed.vocaChecks === 'object') {
-          // Migrate from v4 array format
-          Object.keys(parsed.vocaChecks).forEach((k) => {
-            if (Array.isArray(parsed.vocaChecks[k])) {
-              vocaLogged[k] = parsed.vocaChecks[k].filter(Boolean).length;
-            }
-          });
-        }
-
-        const logicLogged = {};
-        if (parsed.logicLogged && typeof parsed.logicLogged === 'object') {
-          Object.keys(parsed.logicLogged).forEach((k) => {
-            logicLogged[k] = Math.max(0, Number(parsed.logicLogged[k]) || 0);
-          });
-        }
 
         const decDays = {};
-        const customTargets = {};
-        const carryCounts = {};
-
+        const carryOvers = {};
         DEC_DATES.forEach((meta) => {
           const savedDay = (parsed.decDays && parsed.decDays[meta.date]) || {};
+          const lecs = createEmptyCourseMap();
+          COURSE_DEFS.forEach((c) => {
+            lecs[c.id] = safeInt(savedDay.lectures && savedDay.lectures[c.id], 0, 0, 100);
+          });
           decDays[meta.date] = {
-            lectures: {
-              ...def.decDays[meta.date].lectures,
-              ...(savedDay.lectures || {})
-            },
+            lectures: lecs,
             routines: {
-              ...def.decDays[meta.date].routines,
-              ...(savedDay.routines || {})
+              kor: Boolean(savedDay.routines && savedDay.routines.kor),
+              engSelf: Boolean(savedDay.routines && savedDay.routines.engSelf),
+              accSelf: Boolean(savedDay.routines && savedDay.routines.accSelf),
+              taxSelf: Boolean(savedDay.routines && savedDay.routines.taxSelf),
+              nightRecall: Boolean(savedDay.routines && savedDay.routines.nightRecall)
             }
           };
 
-          const savedTargets = (parsed.customTargets && parsed.customTargets[meta.date]) || {};
-          customTargets[meta.date] = {
-            ...def.customTargets[meta.date],
-            ...savedTargets
-          };
-
-          const savedCarry = (parsed.carryCounts && parsed.carryCounts[meta.date]) || {};
-          carryCounts[meta.date] = {
-            ...def.carryCounts[meta.date],
-            ...savedCarry
-          };
+          const savedCarry = (parsed.carryOvers && parsed.carryOvers[meta.date]) || {};
+          const co = createEmptyCourseMap();
+          COURSE_DEFS.forEach((c) => {
+            co[c.id] = safeInt(savedCarry[c.id], 0, 0, 100);
+          });
+          carryOvers[meta.date] = co;
         });
 
-        const carryRecords =
-          parsed.carryRecords && typeof parsed.carryRecords === 'object' ? parsed.carryRecords : {};
+        const vocaDays = {};
+        const logicDays = {};
+        ALL_DATES.forEach((dt) => {
+          vocaDays[dt] = safeInt(parsed.vocaDays && parsed.vocaDays[dt], 0, 0, 48);
+          logicDays[dt] = safeInt(parsed.logicDays && parsed.logicDays[dt], 0, 0, 300);
+        });
 
         const allowedSpeeds = [1.0, 1.2, 1.4, 1.6];
         const parsedSpeed = Number(parsed.speed);
@@ -631,16 +743,14 @@
         return {
           speed: allowedSpeeds.includes(parsedSpeed) ? parsedSpeed : 1.4,
           baselines,
-          vocaBaseline,
-          vocaLogged,
-          logicBaseline,
-          logicLogged,
-          customTargets,
-          carryCounts,
-          carryRecords,
+          vocaBase,
+          logicBase,
           activeTab: parsed.activeTab === 'jan' ? 'jan' : 'dec',
-          filter: parsed.filter || 'all',
+          filter: ['all', 'w1', 'w2', 'w3', 'incomplete', 'hasReviews'].includes(parsed.filter) ? parsed.filter : 'all',
           decDays,
+          carryOvers,
+          vocaDays,
+          logicDays,
           topics: Array.isArray(parsed.topics) ? parsed.topics : [],
           reviews: Array.isArray(parsed.reviews) ? parsed.reviews : []
         };
@@ -648,17 +758,22 @@
 
       function loadState() {
         try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          if (raw) return normalizeParsedState(JSON.parse(raw));
-          for (const legacyKey of LEGACY_KEYS) {
-            const legacyRaw = localStorage.getItem(legacyKey);
-            if (legacyRaw) {
-              const migrated = normalizeParsedState(JSON.parse(legacyRaw));
-              localStorage.setItem(STORAGE_KEY, JSON.stringify(migrated));
-              return migrated;
+          let raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) {
+            // Migrate cleanly from legacy key if present (preserving user checks without NaN)
+            for (const legacyKey of LEGACY_STORAGE_KEYS) {
+              const legacyRaw = localStorage.getItem(legacyKey);
+              if (legacyRaw) {
+                raw = legacyRaw;
+                break;
+              }
             }
           }
-          return createDefaultState();
+          if (!raw) return createDefaultState();
+          const parsed = JSON.parse(raw);
+          const clean = sanitizeState(parsed);
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(clean));
+          return clean;
         } catch (err) {
           console.error('Failed to load state:', err);
           return createDefaultState();
@@ -683,7 +798,7 @@
         clearTimeout(toastTimeout);
         toastTimeout = setTimeout(() => {
           el.classList.add('hidden');
-        }, 3000);
+        }, 2800);
       }
 
       function escapeHtml(str) {
@@ -707,188 +822,36 @@
       function getCourseLoggedInDec(courseId) {
         let sum = 0;
         DEC_DATES.forEach((meta) => {
-          sum += Number(state.decDays[meta.date].lectures[courseId]) || 0;
+          sum += safeInt(state.decDays[meta.date].lectures[courseId], 0, 0, 100);
         });
         return sum;
       }
 
-      // Compute 심슨보카 Sequential Schedule across Dec 14..Jan 31 (dynamic shift when exceeding dailyTarget)
-      function computeVocaSchedule() {
-        const { round: startRound, done: startDone, total, dailyTarget } = state.vocaBaseline;
-        const safeTotal = Math.max(1, total);
-        const safeTarget = Math.max(1, dailyTarget);
-        const schedule = {};
+      // Compute round & progress safely for cyclic trackers (Voca & Logic)
+      function computeCyclicProgress(roundBase, doneBase, totalPerRound, totalLogged) {
+        const total = Math.max(1, safeInt(totalPerRound, 1, 1, 9999));
+        const rBase = Math.max(1, safeInt(roundBase, 1, 1, 999));
+        const dBase = safeInt(doneBase, 0, 0, total);
+        const logged = safeInt(totalLogged, 0, 0, 99999);
 
-        let curRound = startRound;
-        let curDay = startDone % safeTotal;
-        if (startDone > 0 && startDone >= safeTotal) {
-          curRound += Math.floor(startDone / safeTotal);
+        const absTotal = (rBase - 1) * total + dBase + logged;
+        if (absTotal === 0) {
+          return { round: rBase, current: 0, total, pct: 0, logged };
         }
-
-        let currentRoundFinishDate = null;
-        let totalLoggedDays = 0;
-
-        ALL_TRACKER_DATES.forEach((dateStr) => {
-          const logged = Math.max(0, Number(state.vocaLogged[dateStr]) || 0);
-          totalLoggedDays += logged;
-          const slotCount = Math.max(safeTarget, logged);
-
-          const items = [];
-          const finishedRounds = [];
-          let startedNewRound = null;
-
-          for (let i = 0; i < slotCount; i++) {
-            curDay += 1;
-            if (curDay > safeTotal) {
-              curDay = 1;
-              curRound += 1;
-            }
-            if (curDay === 1 && i === 0) {
-              startedNewRound = curRound;
-            }
-            if (curDay === safeTotal) {
-              finishedRounds.push(curRound);
-              if (curRound === startRound && !currentRoundFinishDate) {
-                currentRoundFinishDate = dateStr;
-              }
-            }
-            items.push({ round: curRound, day: curDay });
-          }
-
-          const first = items[0];
-          const last = items[items.length - 1];
-          let rangeLabel = '';
-          if (items.length === 1) {
-            rangeLabel = `${first.round}회독 Day ${first.day}`;
-          } else if (first.round === last.round) {
-            rangeLabel = `${first.round}회독 Day ${first.day}~${last.day}`;
-          } else {
-            rangeLabel = `${first.round}회독 Day ${first.day}~${safeTotal} → ${last.round}회독 Day 1~${last.day}`;
-          }
-
-          schedule[dateStr] = {
-            items,
-            logged,
-            target: safeTarget,
-            reached: logged >= safeTarget,
-            finishedRounds,
-            startedNewRound,
-            rangeLabel
-          };
-        });
-
-        // Live progress from baseline + cumulative logged days
-        const totalOffset = startDone + totalLoggedDays;
-        let liveRound = startRound + Math.floor(totalOffset / safeTotal);
-        let liveDay = totalOffset % safeTotal;
-        if (totalOffset > 0 && liveDay === 0) {
-          liveRound -= 1;
-          liveDay = safeTotal;
+        const rem = absTotal % total;
+        if (rem === 0) {
+          return { round: absTotal / total, current: total, total, pct: 100, logged };
         }
-
         return {
-          schedule,
-          totalLoggedDays,
-          liveRound,
-          liveDay,
-          total: safeTotal,
-          dailyTarget: safeTarget,
-          currentRoundFinishDate
+          round: Math.floor(absTotal / total) + 1,
+          current: rem,
+          total,
+          pct: Math.round((rem / total) * 100),
+          logged
         };
       }
 
-      // Compute 국어 논리 75제 Sequential Schedule across Dec 14..Jan 31 (dynamic shift when solving > dailyMin)
-      function computeLogicSchedule() {
-        const { round: startRound, done: startDone, total, dailyMin } = state.logicBaseline;
-        const safeTotal = Math.max(1, total);
-        const safeMin = Math.max(1, dailyMin);
-        const schedule = {};
-
-        let curRound = startRound;
-        let curQ = startDone % safeTotal;
-        if (startDone > 0 && startDone >= safeTotal) {
-          curRound += Math.floor(startDone / safeTotal);
-        }
-
-        let currentRoundFinishDate = null;
-        let totalSolved = 0;
-
-        ALL_TRACKER_DATES.forEach((dateStr) => {
-          const logged = Math.max(0, Number(state.logicLogged[dateStr]) || 0);
-          totalSolved += logged;
-          const plannedCount = Math.max(safeMin, logged);
-
-          // Group contiguous question ranges by round
-          const segments = [];
-          const finishedRounds = [];
-          let startedNewRound = null;
-
-          for (let i = 0; i < plannedCount; i++) {
-            curQ += 1;
-            if (curQ > safeTotal) {
-              curQ = 1;
-              curRound += 1;
-            }
-            if (curQ === 1 && i === 0) {
-              startedNewRound = curRound;
-            }
-            if (curQ === safeTotal) {
-              finishedRounds.push(curRound);
-              if (curRound === startRound && !currentRoundFinishDate) {
-                currentRoundFinishDate = dateStr;
-              }
-            }
-
-            const lastSeg = segments[segments.length - 1];
-            if (lastSeg && lastSeg.round === curRound) {
-              lastSeg.end = curQ;
-            } else {
-              segments.push({ round: curRound, start: curQ, end: curQ });
-            }
-          }
-
-          const rangeLabel = segments
-            .map((seg) =>
-              seg.start === seg.end
-                ? `${seg.round}회독 ${seg.start}번`
-                : `${seg.round}회독 ${seg.start}~${seg.end}번`
-            )
-            .join(' → ');
-
-          schedule[dateStr] = {
-            logged,
-            dailyMin: safeMin,
-            plannedCount,
-            reached: logged >= safeMin,
-            extra: Math.max(0, logged - safeMin),
-            segments,
-            finishedRounds,
-            startedNewRound,
-            rangeLabel
-          };
-        });
-
-        // Live progress from baseline + cumulative solved questions
-        const totalOffset = startDone + totalSolved;
-        let liveRound = startRound + Math.floor(totalOffset / safeTotal);
-        let liveQ = totalOffset % safeTotal;
-        if (totalOffset > 0 && liveQ === 0) {
-          liveRound -= 1;
-          liveQ = safeTotal;
-        }
-
-        return {
-          schedule,
-          totalSolved,
-          liveRound,
-          liveQ,
-          total: safeTotal,
-          dailyMin: safeMin,
-          currentRoundFinishDate
-        };
-      }
-
-      // Compute exact lecture numbers & running times for Dec 14..31
+      // Compute lecture allocations across Dec 14..31 with carry-over support
       function computeAllAllocations() {
         const allocations = {};
         DEC_DATES.forEach((meta) => {
@@ -898,14 +861,18 @@
         COURSE_DEFS.forEach((c) => {
           const base = state.baselines[c.id];
           let cursor = base.done + 1;
+          let carryIn = 0;
 
-          DEC_DATES.forEach((meta) => {
-            const target = Math.max(0, Number(state.customTargets[meta.date][c.id]) || 0);
-            const logged = Math.max(0, Number(state.decDays[meta.date].lectures[c.id]) || 0);
-            const carryCount = Math.max(0, Number(state.carryCounts[meta.date][c.id]) || 0);
+          DEC_DATES.forEach((meta, idx) => {
+            const isLastDay = idx === DEC_DATES.length - 1;
+            const baseTarget = meta.targets[c.id] || 0;
+            const rawPlanned = baseTarget + carryIn;
+            const carryOutReq = isLastDay ? 0 : safeInt(state.carryOvers[meta.date][c.id], 0, 0, rawPlanned);
+            const plannedAfterCarry = Math.max(0, rawPlanned - carryOutReq);
+
+            const logged = safeInt(state.decDays[meta.date].lectures[c.id], 0, 0, 100);
             const remainingInCourse = Math.max(0, base.total - cursor + 1);
-
-            const desiredSlots = Math.max(target, logged);
+            const desiredSlots = Math.max(plannedAfterCarry, logged);
             const slotCount = Math.min(desiredSlots, remainingInCourse);
 
             const lecNums = [];
@@ -913,37 +880,134 @@
               lecNums.push(cursor + i);
             }
 
-            const effectiveTarget = Math.min(target, slotCount);
-            const effectiveLogged = Math.min(logged, slotCount);
-            const effectiveCarry = Math.min(carryCount, slotCount);
+            const effectiveTarget = Math.min(plannedAfterCarry, lecNums.length);
+            const effectiveLogged = Math.min(logged, lecNums.length);
+            const carriedInCount = Math.min(carryIn, lecNums.length);
             const sumRaw = (arr) => arr.reduce((acc, n) => acc + getLectureRawMin(c, n), 0);
 
             allocations[meta.date][c.id] = {
               lecNums,
               effectiveTarget,
+              loggedCount: logged,
               effectiveLogged,
-              effectiveCarry,
-              uncompleted: Math.max(0, effectiveTarget - effectiveLogged),
+              carriedInCount,
+              carriedOutCount: carryOutReq,
               slotRawMins: sumRaw(lecNums),
               doneRawMins: sumRaw(lecNums.slice(0, effectiveLogged)),
               remainingRawMins: sumRaw(lecNums.slice(effectiveLogged))
             };
 
             cursor += slotCount;
+            carryIn = carryOutReq;
           });
         });
 
         return allocations;
       }
 
-      function isDecDayCompleted(meta, allocations, vocaInfo, logicInfo) {
+      // Compute Voca schedule across Dec 14..Jan 31
+      function computeVocaAllocations() {
+        const map = {};
+        const vb = state.vocaBase;
+        let absCursor = (vb.round - 1) * vb.total + vb.done;
+
+        ALL_DATES.forEach((dt) => {
+          const doneToday = safeInt(state.vocaDays[dt], 0, 0, 48);
+          const target = vb.dailyTarget;
+          const slotCount = Math.max(target, doneToday);
+          const items = [];
+          let completedRound = null;
+
+          for (let i = 0; i < slotCount; i++) {
+            const nextAbs = absCursor + i + 1;
+            const rem = nextAbs % vb.total;
+            const round = rem === 0 ? nextAbs / vb.total : Math.floor(nextAbs / vb.total) + 1;
+            const day = rem === 0 ? vb.total : rem;
+            const isChecked = i + 1 <= doneToday;
+            if (isChecked && day === vb.total) {
+              completedRound = round;
+            }
+            items.push({ round, day, slotIndex: i + 1, isChecked });
+          }
+
+          map[dt] = {
+            items,
+            target,
+            doneToday,
+            completedRound,
+            reached: doneToday >= target
+          };
+          absCursor += slotCount;
+        });
+
+        return map;
+      }
+
+      // Compute Korean Logic 75 schedule across Dec 14..Jan 31
+      function computeLogicAllocations() {
+        const map = {};
+        const lb = state.logicBase;
+        let absCursor = (lb.round - 1) * lb.total + lb.done;
+
+        ALL_DATES.forEach((dt) => {
+          const doneToday = safeInt(state.logicDays[dt], 0, 0, 300);
+          const minTarget = lb.dailyMin;
+          const slotCount = Math.max(minTarget, doneToday);
+
+          const startAbs = absCursor + 1;
+          const endAbs = absCursor + slotCount;
+
+          const calcPos = (absN) => {
+            const rem = absN % lb.total;
+            return {
+              round: rem === 0 ? absN / lb.total : Math.floor(absN / lb.total) + 1,
+              num: rem === 0 ? lb.total : rem
+            };
+          };
+
+          const startPos = calcPos(startAbs);
+          const endPos = calcPos(endAbs);
+
+          let completedRound = null;
+          if (doneToday > 0) {
+            const doneEndAbs = absCursor + doneToday;
+            const startBlock = Math.floor(absCursor / lb.total);
+            const doneBlock = Math.floor(doneEndAbs / lb.total);
+            if (doneBlock > startBlock) {
+              completedRound = doneBlock;
+            }
+          }
+
+          const rangeText =
+            startPos.round === endPos.round
+              ? `${startPos.round}회독 ${startPos.num}~${endPos.num}번`
+              : `${startPos.round}회독 ${startPos.num}~${lb.total}번 → ${endPos.round}회독 1~${endPos.num}번`;
+
+          map[dt] = {
+            startPos,
+            endPos,
+            rangeText,
+            minTarget,
+            doneToday,
+            extraCount: Math.max(0, doneToday - minTarget),
+            completedRound,
+            reached: doneToday >= minTarget
+          };
+
+          absCursor += slotCount;
+        });
+
+        return map;
+      }
+
+      function isDecDayCompleted(meta, allocations, vocaAllocs, logicAllocs) {
         const dayObj = state.decDays[meta.date];
         const dayAlloc = allocations[meta.date];
         const lecturesDone = COURSE_DEFS.every(
           (c) => dayAlloc[c.id].effectiveLogged >= dayAlloc[c.id].effectiveTarget
         );
-        const vocaDone = vocaInfo.schedule[meta.date].reached;
-        const logicDone = logicInfo.schedule[meta.date].reached;
+        const vocaDone = vocaAllocs[meta.date].reached;
+        const logicDone = logicAllocs[meta.date].reached;
         const routinesDone = meta.routines.every((r) => Boolean(dayObj.routines[r.key]));
         const dayReviews = getReviewsForDate(meta.date);
         const reviewsDone = dayReviews.every((rev) => rev.completed);
@@ -966,7 +1030,7 @@
           diffDec > 0 ? `D-${diffDec}` : diffDec === 0 ? 'D-DAY' : '마감완료';
       }
 
-      function renderDashboard(allocations, vocaInfo, logicInfo) {
+      function renderDashboard(allocations, vocaAllocs, logicAllocs) {
         const speed = state.speed;
         const speedTxt = formatSpeedLabel(speed);
         document.getElementById('dec-deadline-sub').textContent = `2026.12.31 · ${speedTxt} 기준`;
@@ -1029,64 +1093,77 @@
           `;
         }).join('');
 
-        // 심슨보카 Progress Bar
-        const vocaPct = Math.min(100, Math.round((vocaInfo.liveDay / vocaInfo.total) * 100));
+        // Voca Progress Bar (guaranteed NaN-free)
+        const vocaLoggedSum = ALL_DATES.reduce((acc, dt) => acc + safeInt(state.vocaDays[dt], 0, 0, 48), 0);
+        const vocaProg = computeCyclicProgress(
+          state.vocaBase.round,
+          state.vocaBase.done,
+          state.vocaBase.total,
+          vocaLoggedSum
+        );
+
         const vocaBarHtml = `
-          <div class="pt-2.5 mt-1 border-t border-borderSubtle/80 space-y-1">
+          <div class="space-y-1 pt-2 border-t border-borderSubtle/70">
             <div class="flex items-center justify-between gap-2 text-xs">
               <div class="flex items-center gap-2 min-w-0">
                 <span class="px-1.5 py-0.5 rounded text-[10px] font-bold border shrink-0 bg-emerald-50 text-emerald-700 border-emerald-200">영어</span>
                 <span class="font-bold text-inkPrimary truncate">심슨보카 회독</span>
-                <span class="px-1.5 py-0.2 rounded text-[10px] font-bold bg-teal-50 text-teal-800 border border-teal-200 shrink-0 tabular-nums">${vocaInfo.liveRound}회독</span>
+                <span class="px-1.5 py-0.2 rounded text-[10px] font-bold bg-teal-50 text-teal-700 border border-teal-200 tabular-nums shrink-0">${vocaProg.round}회독</span>
                 ${
-                  vocaInfo.totalLoggedDays > 0
-                    ? `<span class="text-[10px] font-semibold text-sage bg-sageLight border border-sageBorder px-1.5 py-0.2 rounded tabular-nums shrink-0">누적 +${vocaInfo.totalLoggedDays} Day</span>`
+                  vocaLoggedSum > 0
+                    ? `<span class="text-[10px] font-semibold text-sage bg-sageLight border border-sageBorder px-1.5 py-0.2 rounded tabular-nums shrink-0">누적 +${vocaLoggedSum} Day</span>`
                     : ''
                 }
               </div>
               <div class="text-[11px] tabular-nums shrink-0 text-inkSecondary">
-                <strong class="text-inkPrimary">${vocaInfo.liveDay}/${vocaInfo.total} Day</strong>
-                <span class="text-inkMuted">(${vocaPct}%)</span>
+                <strong class="text-inkPrimary">${vocaProg.current}/${vocaProg.total} Day</strong>
+                <span class="text-inkMuted">(${vocaProg.pct}%)</span>
                 <span class="text-slate-300 mx-1">·</span>
-                <span class="text-inkMuted">하루 ${vocaInfo.dailyTarget} Day</span>
+                <span class="text-inkMuted">하루 ${state.vocaBase.dailyTarget} Day</span>
               </div>
             </div>
             <div class="w-full h-1.5 bg-slate-200/80 rounded-full overflow-hidden">
-              <div class="h-full bg-teal-600 rounded-full transition-all duration-200" style="width: ${vocaPct}%"></div>
+              <div class="h-full bg-teal-600 rounded-full transition-all duration-200" style="width: ${vocaProg.pct}%"></div>
             </div>
           </div>
         `;
 
-        // 국어 논리 75제 Progress Bar
-        const logicPct = Math.min(100, Math.round((logicInfo.liveQ / logicInfo.total) * 100));
+        // Korean Logic 75 Progress Bar
+        const logicLoggedSum = ALL_DATES.reduce((acc, dt) => acc + safeInt(state.logicDays[dt], 0, 0, 300), 0);
+        const logicProg = computeCyclicProgress(
+          state.logicBase.round,
+          state.logicBase.done,
+          state.logicBase.total,
+          logicLoggedSum
+        );
+
         const logicBarHtml = `
           <div class="space-y-1">
             <div class="flex items-center justify-between gap-2 text-xs">
               <div class="flex items-center gap-2 min-w-0">
                 <span class="px-1.5 py-0.5 rounded text-[10px] font-bold border shrink-0 bg-amber-50 text-amber-800 border-amber-200">국어</span>
                 <span class="font-bold text-inkPrimary truncate">국어 논리 75제 회독</span>
-                <span class="px-1.5 py-0.2 rounded text-[10px] font-bold bg-amber-100/80 text-amber-900 border border-amber-200 shrink-0 tabular-nums">${logicInfo.liveRound}회독</span>
+                <span class="px-1.5 py-0.2 rounded text-[10px] font-bold bg-amber-50 text-amber-800 border border-amber-200 tabular-nums shrink-0">${logicProg.round}회독</span>
                 ${
-                  logicInfo.totalSolved > 0
-                    ? `<span class="text-[10px] font-semibold text-sage bg-sageLight border border-sageBorder px-1.5 py-0.2 rounded tabular-nums shrink-0">누적 +${logicInfo.totalSolved}문제</span>`
+                  logicLoggedSum > 0
+                    ? `<span class="text-[10px] font-semibold text-sage bg-sageLight border border-sageBorder px-1.5 py-0.2 rounded tabular-nums shrink-0">누적 +${logicLoggedSum}문제</span>`
                     : ''
                 }
               </div>
               <div class="text-[11px] tabular-nums shrink-0 text-inkSecondary">
-                <strong class="text-inkPrimary">${logicInfo.liveQ}/${logicInfo.total}문제</strong>
-                <span class="text-inkMuted">(${logicPct}%)</span>
+                <strong class="text-inkPrimary">${logicProg.current}/${logicProg.total}문제</strong>
+                <span class="text-inkMuted">(${logicProg.pct}%)</span>
                 <span class="text-slate-300 mx-1">·</span>
-                <span class="text-inkMuted">하루 최소 ${logicInfo.dailyMin}문제</span>
+                <span class="text-inkMuted">하루 최소 ${state.logicBase.dailyMin}문제</span>
               </div>
             </div>
             <div class="w-full h-1.5 bg-slate-200/80 rounded-full overflow-hidden">
-              <div class="h-full bg-amber-500 rounded-full transition-all duration-200" style="width: ${logicPct}%"></div>
+              <div class="h-full bg-amber-500 rounded-full transition-all duration-200" style="width: ${logicProg.pct}%"></div>
             </div>
           </div>
         `;
 
-        document.getElementById('courses-breakdown-list').innerHTML =
-          coursesHtml + vocaBarHtml + logicBarHtml;
+        document.getElementById('courses-breakdown-list').innerHTML = coursesHtml + vocaBarHtml + logicBarHtml;
 
         // Overall Lecture Stats
         const overallPct = totalCatalogAll > 0 ? Math.round((totalCompletedAll / totalCatalogAll) * 100) : 0;
@@ -1107,9 +1184,7 @@
         const validReviews = state.reviews.filter((r) => VALID_DATE_SET.has(r.dueDate));
         const doneReviews = validReviews.filter((r) => r.completed).length;
         const revPct = validReviews.length > 0 ? Math.round((doneReviews / validReviews.length) * 100) : 0;
-        const completedDays = DEC_DATES.filter((m) =>
-          isDecDayCompleted(m, allocations, vocaInfo, logicInfo)
-        ).length;
+        const completedDays = DEC_DATES.filter((m) => isDecDayCompleted(m, allocations, vocaAllocs, logicAllocs)).length;
 
         document.getElementById('review-pct-badge').textContent = `${revPct}%`;
         document.getElementById('review-done-num').textContent = String(doneReviews);
@@ -1117,7 +1192,7 @@
         document.getElementById('review-progress-bar').style.width = `${revPct}%`;
         document.getElementById('completed-days-num').textContent = String(completedDays);
 
-        // Jan Review Badge
+        // Jan review badge
         const janReviews = state.reviews.filter((r) => r.dueDate.startsWith('2027-01-'));
         const janPending = janReviews.filter((r) => !r.completed).length;
         document.getElementById('jan-badge-count').textContent =
@@ -1146,7 +1221,7 @@
                 <input
                   type="number"
                   min="1"
-                  max="300"
+                  max="500"
                   data-base-course="${c.id}"
                   data-base-field="total"
                   value="${base.total}"
@@ -1159,53 +1234,44 @@
           `;
         }).join('');
 
-        const vb = state.vocaBaseline;
-        document.getElementById('voca-baseline-box').innerHTML = `
-          <div class="flex items-center gap-1.5">
-            <span class="px-1.5 py-0.5 rounded text-[10px] font-bold border bg-emerald-50 text-emerald-700 border-emerald-200">영어</span>
-            <span class="text-xs font-bold text-inkPrimary">심슨보카</span>
+        const extra = document.getElementById('extra-baseline-grid');
+        extra.innerHTML = `
+          <div class="bg-white border border-borderSubtle rounded-lg p-2.5 space-y-1.5">
+            <div class="text-[11px] font-bold text-inkPrimary">심슨보카 회독 기준 (총 ${state.vocaBase.total} Day)</div>
+            <div class="flex flex-wrap items-center gap-2 text-xs tabular-nums">
+              <label class="flex items-center gap-1">
+                <input type="number" min="1" max="99" data-extra-type="voca" data-extra-field="round" value="${state.vocaBase.round}" class="w-11 px-1.5 py-1 rounded border border-borderSubtle bg-canvas text-right font-bold" />
+                <span class="text-[11px] text-inkMuted">회독</span>
+              </label>
+              <label class="flex items-center gap-1">
+                <input type="number" min="0" max="${state.vocaBase.total}" data-extra-type="voca" data-extra-field="done" value="${state.vocaBase.done}" class="w-11 px-1.5 py-1 rounded border border-borderSubtle bg-canvas text-right font-bold" />
+                <span class="text-[11px] text-inkMuted">Day 완료</span>
+              </label>
+              <label class="flex items-center gap-1">
+                <span class="text-[11px] text-inkMuted">하루</span>
+                <input type="number" min="1" max="20" data-extra-type="voca" data-extra-field="dailyTarget" value="${state.vocaBase.dailyTarget}" class="w-11 px-1.5 py-1 rounded border border-borderSubtle bg-canvas text-right font-bold" />
+                <span class="text-[11px] text-inkMuted">Day</span>
+              </label>
+            </div>
           </div>
-          <div class="flex flex-wrap items-center gap-2 text-xs tabular-nums">
-            <label class="flex items-center gap-1">
-              <input type="number" min="1" max="20" data-voca-field="round" value="${vb.round}" class="w-11 px-1.5 py-1 rounded border border-borderSubtle bg-canvas text-right font-bold text-inkPrimary" />
-              <span class="text-[11px] text-inkMuted">회독</span>
-            </label>
-            <label class="flex items-center gap-1">
-              <input type="number" min="0" max="${vb.total}" data-voca-field="done" value="${vb.done}" class="w-11 px-1.5 py-1 rounded border border-borderSubtle bg-canvas text-right font-bold text-inkPrimary" />
-              <span class="text-inkMuted">/</span>
-              <input type="number" min="1" max="100" data-voca-field="total" value="${vb.total}" class="w-11 px-1.5 py-1 rounded border border-borderSubtle bg-canvas text-right font-bold text-inkPrimary" />
-              <span class="text-[11px] text-inkMuted">Day</span>
-            </label>
-            <label class="flex items-center gap-1">
-              <span class="text-[11px] text-inkMuted">일</span>
-              <input type="number" min="1" max="10" data-voca-field="dailyTarget" value="${vb.dailyTarget}" class="w-10 px-1.5 py-1 rounded border border-borderSubtle bg-canvas text-right font-bold text-inkPrimary" />
-              <span class="text-[11px] text-inkMuted">Day</span>
-            </label>
-          </div>
-        `;
 
-        const lb = state.logicBaseline;
-        document.getElementById('logic-baseline-box').innerHTML = `
-          <div class="flex items-center gap-1.5">
-            <span class="px-1.5 py-0.5 rounded text-[10px] font-bold border bg-amber-50 text-amber-800 border-amber-200">국어</span>
-            <span class="text-xs font-bold text-inkPrimary">논리 75제</span>
-          </div>
-          <div class="flex flex-wrap items-center gap-2 text-xs tabular-nums">
-            <label class="flex items-center gap-1">
-              <input type="number" min="1" max="20" data-logic-field="round" value="${lb.round}" class="w-11 px-1.5 py-1 rounded border border-borderSubtle bg-canvas text-right font-bold text-inkPrimary" />
-              <span class="text-[11px] text-inkMuted">회독</span>
-            </label>
-            <label class="flex items-center gap-1">
-              <input type="number" min="0" max="${lb.total}" data-logic-field="done" value="${lb.done}" class="w-11 px-1.5 py-1 rounded border border-borderSubtle bg-canvas text-right font-bold text-inkPrimary" />
-              <span class="text-inkMuted">/</span>
-              <input type="number" min="1" max="300" data-logic-field="total" value="${lb.total}" class="w-11 px-1.5 py-1 rounded border border-borderSubtle bg-canvas text-right font-bold text-inkPrimary" />
-              <span class="text-[11px] text-inkMuted">문제</span>
-            </label>
-            <label class="flex items-center gap-1">
-              <span class="text-[11px] text-inkMuted">최소</span>
-              <input type="number" min="1" max="50" data-logic-field="dailyMin" value="${lb.dailyMin}" class="w-10 px-1.5 py-1 rounded border border-borderSubtle bg-canvas text-right font-bold text-inkPrimary" />
-              <span class="text-[11px] text-inkMuted">문제</span>
-            </label>
+          <div class="bg-white border border-borderSubtle rounded-lg p-2.5 space-y-1.5">
+            <div class="text-[11px] font-bold text-inkPrimary">국어 논리 75제 회독 기준 (총 ${state.logicBase.total}문제)</div>
+            <div class="flex flex-wrap items-center gap-2 text-xs tabular-nums">
+              <label class="flex items-center gap-1">
+                <input type="number" min="1" max="99" data-extra-type="logic" data-extra-field="round" value="${state.logicBase.round}" class="w-11 px-1.5 py-1 rounded border border-borderSubtle bg-canvas text-right font-bold" />
+                <span class="text-[11px] text-inkMuted">회독</span>
+              </label>
+              <label class="flex items-center gap-1">
+                <input type="number" min="0" max="${state.logicBase.total}" data-extra-type="logic" data-extra-field="done" value="${state.logicBase.done}" class="w-12 px-1.5 py-1 rounded border border-borderSubtle bg-canvas text-right font-bold" />
+                <span class="text-[11px] text-inkMuted">문제 완료</span>
+              </label>
+              <label class="flex items-center gap-1">
+                <span class="text-[11px] text-inkMuted">최소</span>
+                <input type="number" min="1" max="50" data-extra-type="logic" data-extra-field="dailyMin" value="${state.logicBase.dailyMin}" class="w-11 px-1.5 py-1 rounded border border-borderSubtle bg-canvas text-right font-bold" />
+                <span class="text-[11px] text-inkMuted">문제/일</span>
+              </label>
+            </div>
           </div>
         `;
       }
@@ -1226,150 +1292,106 @@
         });
       }
 
-      // Reusable 2-Column Daily Trackers: 심슨보카 + 국어 논리 75제 (Dec & Jan)
-      function renderDailyRoutineTrackersHtml(dateStr, vocaEntry, logicEntry) {
-        // 1) 심슨보카 Box
-        const vocaChipsHtml = vocaEntry.items
-          .map((item, idx) => {
-            const slotNum = idx + 1;
-            const isChecked = slotNum <= vocaEntry.logged;
+      function renderVocaAndLogicHtml(dateStr, vocaAlloc, logicAlloc) {
+        const vocaItems = vocaAlloc.items;
+        const firstV = vocaItems[0];
+        const lastV = vocaItems[vocaItems.length - 1];
+        const vocaRangeLabel =
+          firstV.round === lastV.round
+            ? `${firstV.round}회독 Day ${firstV.day}${vocaItems.length > 1 ? `~${lastV.day}` : ''}`
+            : `${firstV.round}회독 Day ${firstV.day} → ${lastV.round}회독 Day ${lastV.day}`;
+
+        const vocaChips = vocaItems
+          .map((item) => {
             return `
               <button
                 type="button"
                 data-action="click-voca-chip"
                 data-date="${dateStr}"
-                data-slot-index="${slotNum}"
+                data-slot-index="${item.slotIndex}"
                 class="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] tabular-nums border transition-colors ${
-                  isChecked
-                    ? 'bg-teal-700 text-white border-teal-700 font-semibold'
-                    : 'bg-white hover:bg-teal-50 text-inkPrimary border-teal-200 font-semibold'
+                  item.isChecked
+                    ? 'bg-sage text-white border-sage font-semibold'
+                    : 'bg-canvas hover:bg-slate-100 text-inkSecondary border-borderSubtle font-medium'
                 }"
               >
-                ${isChecked ? `<span class="text-[10px]">✓</span>` : ''}
-                <span>Day ${item.day}</span>
+                ${item.isChecked ? `<span class="text-[10px]">✓</span>` : ''}
+                <span class="${item.isChecked ? 'text-white' : 'text-inkPrimary font-semibold'}">${item.round}회독 Day ${item.day}</span>
               </button>
             `;
           })
           .join('');
 
-        const vocaBoxHtml = `
-          <div class="rounded-xl border px-3 py-2.5 transition-colors flex flex-col justify-between gap-2 ${
-            vocaEntry.reached
-              ? 'bg-sageLight/45 border-sageBorder'
-              : 'bg-emerald-50/35 border-emerald-200/80'
-          }">
-            <div class="flex items-start justify-between gap-2">
-              <div class="min-w-0 space-y-1">
-                <div class="flex flex-wrap items-center gap-1.5">
-                  <span class="px-1.5 py-0.5 rounded text-[10px] font-bold border bg-emerald-50 text-emerald-700 border-emerald-200 shrink-0">영어</span>
-                  <span class="text-xs font-bold text-inkPrimary">심슨보카</span>
-                  <span class="px-1.5 py-0.2 rounded text-[10px] font-bold bg-white text-teal-800 border border-teal-200 tabular-nums">${escapeHtml(vocaEntry.rangeLabel)}</span>
-                  ${vocaEntry.finishedRounds
-                    .map(
-                      (r) =>
-                        `<span class="px-1.5 py-0.2 rounded text-[10px] font-bold bg-indigo-600 text-white">${r}회독 완주!</span>`
-                    )
-                    .join('')}
-                </div>
-                <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
-                  ${vocaChipsHtml}
-                </div>
-              </div>
-
-              <div class="flex items-center gap-1 shrink-0">
-                <button type="button" data-action="step-voca" data-date="${dateStr}" data-delta="-1" aria-label="심슨보카 1 Day 감소" class="w-7 h-7 rounded-lg border border-borderSubtle bg-white hover:bg-slate-100 font-bold text-xs text-inkPrimary select-none">−</button>
-                <span class="w-11 text-center text-[11px] font-bold tabular-nums ${vocaEntry.reached ? 'text-sage' : 'text-inkPrimary'}">
-                  ${vocaEntry.logged}/${vocaEntry.target}D
-                </span>
-                <button type="button" data-action="step-voca" data-date="${dateStr}" data-delta="1" aria-label="심슨보카 1 Day 증가" class="w-7 h-7 rounded-lg border border-borderSubtle bg-white hover:bg-slate-100 font-bold text-xs text-inkPrimary select-none">+</button>
-              </div>
-            </div>
-
-            <div class="flex items-center justify-between gap-2 pt-1 border-t border-borderSubtle/60">
-              <span class="text-[11px] tabular-nums ${vocaEntry.reached ? 'font-semibold text-sage' : 'text-inkMuted'}">
-                ${vocaEntry.reached ? '목표 달성' : `하루 ${vocaEntry.target} Day 목표`}
-              </span>
-              <button
-                type="button"
-                data-action="schedule-voca-review"
-                data-date="${dateStr}"
-                class="px-2 py-1 rounded-lg text-[11px] font-bold bg-white hover:bg-emerald-50 text-emerald-800 border border-emerald-200 transition-colors"
-              >
-                +복습배정
-              </button>
-            </div>
-          </div>
-        `;
-
-        // 2) 국어 논리 75제 Box
-        let logicStatusBadge = `<span class="px-1.5 py-0.2 rounded text-[10px] font-semibold bg-amber-100/70 text-amber-900 border border-amber-200 tabular-nums">최소 ${logicEntry.dailyMin}문제</span>`;
-        if (logicEntry.extra > 0) {
-          logicStatusBadge = `<span class="px-1.5 py-0.2 rounded text-[10px] font-bold bg-sage text-white tabular-nums">초과 달성 (+${logicEntry.extra})</span>`;
-        } else if (logicEntry.reached) {
-          logicStatusBadge = `<span class="px-1.5 py-0.2 rounded text-[10px] font-bold bg-sageLight text-sage border border-sageBorder">목표 달성</span>`;
-        }
-
-        const logicBoxHtml = `
-          <div class="rounded-xl border px-3 py-2.5 transition-colors flex flex-col justify-between gap-2 ${
-            logicEntry.reached
-              ? 'bg-sageLight/45 border-sageBorder'
-              : 'bg-amber-50/40 border-amber-200/80'
-          }">
-            <div class="flex items-start justify-between gap-2">
-              <div class="min-w-0 space-y-1">
-                <div class="flex flex-wrap items-center gap-1.5">
-                  <span class="px-1.5 py-0.5 rounded text-[10px] font-bold border bg-amber-50 text-amber-800 border-amber-200 shrink-0">국어</span>
-                  <span class="text-xs font-bold text-inkPrimary">논리 75제</span>
-                  <span class="px-1.5 py-0.2 rounded text-[10px] font-bold bg-white text-amber-900 border border-amber-200 tabular-nums">${escapeHtml(logicEntry.rangeLabel)}</span>
-                  ${logicEntry.finishedRounds
-                    .map(
-                      (r) =>
-                        `<span class="px-1.5 py-0.2 rounded text-[10px] font-bold bg-indigo-600 text-white">${r}회독 완주!</span>`
-                    )
-                    .join('')}
-                </div>
-                <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
-                  ${logicStatusBadge}
-                  ${
-                    !logicEntry.reached
-                      ? `<button type="button" data-action="fill-logic-min" data-date="${dateStr}" class="text-[11px] font-semibold text-amber-800 hover:underline">
-                          최소 ${logicEntry.dailyMin}문제 완료
-                        </button>`
-                      : ''
-                  }
-                </div>
-              </div>
-
-              <div class="flex items-center gap-1 shrink-0">
-                <button type="button" data-action="step-logic" data-date="${dateStr}" data-delta="-1" aria-label="국어 논리 1문제 감소" class="w-7 h-7 rounded-lg border border-borderSubtle bg-white hover:bg-slate-100 font-bold text-xs text-inkPrimary select-none">−</button>
-                <span class="min-w-[3.4rem] text-center text-[11px] font-bold tabular-nums ${logicEntry.reached ? 'text-sage' : 'text-inkPrimary'}">
-                  ${logicEntry.logged}/${logicEntry.dailyMin}문제+
-                </span>
-                <button type="button" data-action="step-logic" data-date="${dateStr}" data-delta="1" aria-label="국어 논리 1문제 증가" class="w-7 h-7 rounded-lg border border-borderSubtle bg-white hover:bg-slate-100 font-bold text-xs text-inkPrimary select-none">+</button>
-                <button type="button" data-action="step-logic" data-date="${dateStr}" data-delta="5" aria-label="국어 논리 5문제 추가" class="px-1.5 h-7 rounded-lg border border-amber-200 bg-amber-50 hover:bg-amber-100 font-bold text-[11px] text-amber-900 select-none">+5</button>
-              </div>
-            </div>
-
-            <div class="flex items-center justify-between gap-2 pt-1 border-t border-borderSubtle/60">
-              <span class="text-[11px] text-inkMuted tabular-nums">
-                ${logicEntry.extra > 0 ? `다음 날 진도 자동 반영됨` : `초과 풀이 시 다음 날 번호 자동 이동`}
-              </span>
-              <button
-                type="button"
-                data-action="schedule-logic-review"
-                data-date="${dateStr}"
-                class="px-2 py-1 rounded-lg text-[11px] font-bold bg-white hover:bg-amber-50 text-amber-900 border border-amber-200 transition-colors"
-              >
-                +복습배정
-              </button>
-            </div>
-          </div>
-        `;
-
         return `
           <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
-            ${vocaBoxHtml}
-            ${logicBoxHtml}
+            <!-- Simpson Voca Box -->
+            <div class="px-3 py-2.5 rounded-xl border transition-colors space-y-2 ${
+              vocaAlloc.reached ? 'bg-sageLight/35 border-sageBorder' : 'bg-white border-borderSubtle'
+            }">
+              <div class="flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="px-1.5 py-0.5 rounded text-[10px] font-bold border shrink-0 bg-emerald-50 text-emerald-700 border-emerald-200">영어</span>
+                    <span class="text-xs font-bold text-inkPrimary">심슨보카 회독</span>
+                    <span class="text-[10px] font-bold text-teal-700 bg-teal-50 border border-teal-200 px-1.5 py-0.2 rounded tabular-nums">${vocaRangeLabel}</span>
+                    ${
+                      vocaAlloc.completedRound
+                        ? `<span class="text-[10px] font-bold text-white bg-teal-600 px-1.5 py-0.2 rounded">${vocaAlloc.completedRound}회독 완주!</span>`
+                        : ''
+                    }
+                  </div>
+                </div>
+                <div class="flex items-center gap-1 shrink-0">
+                  <button type="button" data-action="quick-review-voca" data-date="${dateStr}" class="px-2 py-1 rounded-lg text-[10px] font-semibold text-sage bg-sageLight hover:bg-emerald-100 border border-sageBorder transition-colors">+복습배정</button>
+                  <button type="button" data-action="step-voca" data-date="${dateStr}" data-delta="-1" aria-label="보카 1 Day 감소" class="w-7 h-7 rounded-lg border border-borderSubtle bg-canvas hover:bg-slate-100 font-bold text-xs text-inkPrimary">−</button>
+                  <span class="w-11 text-center text-[11px] font-bold tabular-nums ${vocaAlloc.reached ? 'text-sage' : 'text-inkPrimary'}">${vocaAlloc.doneToday}/${vocaAlloc.target}</span>
+                  <button type="button" data-action="step-voca" data-date="${dateStr}" data-delta="1" aria-label="보카 1 Day 증가" class="w-7 h-7 rounded-lg border border-borderSubtle bg-canvas hover:bg-slate-100 font-bold text-xs text-inkPrimary">+</button>
+                </div>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                ${vocaChips}
+              </div>
+            </div>
+
+            <!-- Korean Logic 75 Box -->
+            <div class="px-3 py-2.5 rounded-xl border transition-colors space-y-2 ${
+              logicAlloc.reached ? 'bg-sageLight/35 border-sageBorder' : 'bg-white border-borderSubtle'
+            }">
+              <div class="flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="px-1.5 py-0.5 rounded text-[10px] font-bold border shrink-0 bg-amber-50 text-amber-800 border-amber-200">국어</span>
+                    <span class="text-xs font-bold text-inkPrimary">논리 75제 회독</span>
+                    ${
+                      logicAlloc.extraCount > 0
+                        ? `<span class="text-[10px] font-bold text-indigo-700 bg-indigo-50 border border-indigo-200 px-1.5 py-0.2 rounded tabular-nums">초과 달성 +${logicAlloc.extraCount}</span>`
+                        : ''
+                    }
+                    ${
+                      logicAlloc.completedRound
+                        ? `<span class="text-[10px] font-bold text-white bg-amber-600 px-1.5 py-0.2 rounded">${logicAlloc.completedRound}회독 완주!</span>`
+                        : ''
+                    }
+                  </div>
+                  <div class="mt-0.5 text-[11px] font-semibold text-inkSecondary tabular-nums">
+                    ${logicAlloc.rangeText}
+                  </div>
+                </div>
+                <div class="flex items-center gap-1 shrink-0">
+                  <button type="button" data-action="quick-review-logic" data-date="${dateStr}" class="px-2 py-1 rounded-lg text-[10px] font-semibold text-sage bg-sageLight hover:bg-emerald-100 border border-sageBorder transition-colors">+복습배정</button>
+                </div>
+              </div>
+              <div class="flex items-center justify-between gap-2 pt-0.5">
+                <span class="text-[11px] tabular-nums ${logicAlloc.reached ? 'text-sage font-bold' : 'text-inkMuted'}">
+                  오늘 풀이 <strong class="${logicAlloc.reached ? 'text-sage' : 'text-inkPrimary'}">${logicAlloc.doneToday}</strong> / 최소 ${logicAlloc.minTarget}문제
+                </span>
+                <div class="flex items-center gap-1">
+                  <button type="button" data-action="step-logic" data-date="${dateStr}" data-delta="-1" aria-label="논리 1문제 감소" class="w-7 h-7 rounded-lg border border-borderSubtle bg-canvas hover:bg-slate-100 font-bold text-xs text-inkPrimary">−</button>
+                  <button type="button" data-action="step-logic" data-date="${dateStr}" data-delta="1" aria-label="논리 1문제 증가" class="w-7 h-7 rounded-lg border border-borderSubtle bg-canvas hover:bg-slate-100 font-bold text-xs text-inkPrimary">+1</button>
+                  <button type="button" data-action="step-logic" data-date="${dateStr}" data-delta="5" aria-label="논리 5문제 증가" class="px-2 h-7 rounded-lg border border-amber-200 bg-amber-50 hover:bg-amber-100 font-bold text-[11px] text-amber-800">+5</button>
+                </div>
+              </div>
+            </div>
           </div>
         `;
       }
@@ -1379,7 +1401,7 @@
         if (dayReviews.length === 0) {
           return `
             <div class="text-[11px] text-inkMuted bg-canvas/80 border border-dashed border-borderSubtle rounded-xl px-3 py-2">
-              이 날짜에 자동 배정된 복습 항목이 없습니다. 단원을 등록하거나 심슨보카·국어 논리의 '+복습배정'을 누르면 +1·+4·+7·+14·+30일 뒤 자동 생성됩니다.
+              이 날짜에 자동 배정된 복습 항목이 없습니다. 위 칸에서 학습한 단원을 등록하면 +1·+4·+7·+14·+30일 뒤 날짜에 자동으로 뜹니다.
             </div>
           `;
         }
@@ -1433,7 +1455,7 @@
         `;
       }
 
-      function renderDecCards(allocations, vocaInfo, logicInfo) {
+      function renderDecCards(allocations, vocaAllocs, logicAllocs) {
         const speed = state.speed;
         const speedTxt = formatSpeedLabel(speed);
         const todayStr = formatLocalDate(new Date());
@@ -1443,9 +1465,7 @@
           if (state.filter === 'w1') return meta.week === 'w1';
           if (state.filter === 'w2') return meta.week === 'w2';
           if (state.filter === 'w3') return meta.week === 'w3';
-          if (state.filter === 'incomplete') {
-            return !isDecDayCompleted(meta, allocations, vocaInfo, logicInfo);
-          }
+          if (state.filter === 'incomplete') return !isDecDayCompleted(meta, allocations, vocaAllocs, logicAllocs);
           if (state.filter === 'hasReviews') return dayReviews.length > 0;
           return true;
         });
@@ -1463,27 +1483,25 @@
           .map((meta) => {
             const dayObj = state.decDays[meta.date];
             const dayAlloc = allocations[meta.date];
-            const vocaEntry = vocaInfo.schedule[meta.date];
-            const logicEntry = logicInfo.schedule[meta.date];
-            const completed = isDecDayCompleted(meta, allocations, vocaInfo, logicInfo);
+            const completed = isDecDayCompleted(meta, allocations, vocaAllocs, logicAllocs);
             const isToday = meta.date === todayStr;
             const dayTopics = getTopicsForDate(meta.date);
 
             let targetTotal = 0;
             let doneTotal = 0;
-            let uncompletedTotal = 0;
-            let carriedInTotal = 0;
             let daySlotRawMins = 0;
             let dayRemRawMins = 0;
+            let hasUnwatchedLectures = false;
+            let hasCarriedOut = false;
 
             COURSE_DEFS.forEach((c) => {
               const a = dayAlloc[c.id];
               targetTotal += a.effectiveTarget;
               doneTotal += a.effectiveLogged;
-              uncompletedTotal += a.uncompleted;
-              carriedInTotal += a.effectiveCarry;
               daySlotRawMins += a.slotRawMins;
               dayRemRawMins += a.remainingRawMins;
+              if (a.effectiveLogged < a.effectiveTarget) hasUnwatchedLectures = true;
+              if (a.carriedOutCount > 0) hasCarriedOut = true;
             });
 
             const dayScaledTotal = applySpeed(daySlotRawMins, speed);
@@ -1504,11 +1522,6 @@
               : meta.dow === '토'
               ? 'text-slate-700'
               : 'text-inkPrimary';
-
-            const showCarryBtn = !meta.isFinalDec && uncompletedTotal > 0;
-            const hasCarryRecord =
-              state.carryRecords[meta.date] &&
-              Object.values(state.carryRecords[meta.date]).some((v) => v > 0);
 
             return `
               <article data-date="${meta.date}" class="border rounded-2xl p-4 sm:p-5 transition-colors shadow-2xs space-y-3.5 ${cardClasses}">
@@ -1539,14 +1552,6 @@
                     </span>
 
                     ${
-                      carriedInTotal > 0
-                        ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-orange-50 text-orange-800 border border-orange-200 tabular-nums">
-                            이월 +${carriedInTotal}강 포함
-                          </span>`
-                        : ''
-                    }
-
-                    ${
                       meta.isFinalDec
                         ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-indigo-600 text-white">5과목 완강 마감일</span>`
                         : ''
@@ -1555,15 +1560,15 @@
 
                   <div class="flex flex-wrap items-center gap-1.5">
                     ${
-                      hasCarryRecord
-                        ? `<button type="button" data-action="revert-carry-day" data-date="${meta.date}" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold text-slateAccent bg-slate-100 hover:bg-slate-200 border border-slate-200 transition-colors">
+                      hasCarriedOut
+                        ? `<button type="button" data-action="undo-carry-over" data-date="${meta.date}" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition-colors">
                             이월 취소
                           </button>`
                         : ''
                     }
                     ${
-                      showCarryBtn
-                        ? `<button type="button" data-action="carry-over-day" data-date="${meta.date}" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold text-orange-800 bg-orange-50 hover:bg-orange-100 border border-orange-200 transition-colors">
+                      !meta.isFinalDec && hasUnwatchedLectures
+                        ? `<button type="button" data-action="carry-over-day" data-date="${meta.date}" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-200 transition-colors">
                             미수강 다음날 이월
                           </button>`
                         : ''
@@ -1581,7 +1586,7 @@
                   </div>
                 </div>
 
-                <!-- 5-Course Lecture Counter Rows with Exact Per-Lecture Running Times -->
+                <!-- 5-Course Lecture Counter Rows with Exact Per-Lecture Running Times & Official Subtitles -->
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
                   ${COURSE_DEFS.map((c) => {
                     const alloc = dayAlloc[c.id];
@@ -1590,6 +1595,7 @@
                     const currentCount = alloc.effectiveLogged;
                     const hasLecs = lecNums.length > 0;
                     const reached = currentCount >= targetCount && targetCount > 0;
+                    const hasTitles = c.lectureTitles && c.lectureTitles.length > 0;
 
                     if (!hasLecs) {
                       const base = state.baselines[c.id];
@@ -1599,6 +1605,11 @@
                           <div class="flex items-center gap-2 min-w-0">
                             <span class="px-1.5 py-0.5 rounded text-[10px] font-bold border opacity-75 shrink-0 ${c.badgeBg}">${c.subject}</span>
                             <span class="text-xs font-medium truncate">${c.name}</span>
+                            ${
+                              alloc.carriedOutCount > 0
+                                ? `<span class="text-[10px] font-semibold text-amber-700 bg-amber-50 border border-amber-200 px-1.5 py-0.2 rounded">다음날 이월됨</span>`
+                                : ''
+                            }
                           </div>
                           <div class="flex items-center gap-1.5 shrink-0">
                             <span class="text-[11px] font-semibold text-inkMuted bg-white border border-borderSubtle px-2 py-0.5 rounded-md">
@@ -1625,17 +1636,11 @@
                       .map((lecNum, idx) => {
                         const slotIdx = idx + 1;
                         const isChecked = slotIdx <= currentCount;
-                        const isCarryChip = idx < alloc.effectiveCarry;
+                        const isCarried = idx < alloc.carriedInCount;
                         const rawM = getLectureRawMin(c, lecNum);
                         const scaledM = Math.round(applySpeed(rawM, speed));
+                        const title = getLectureTitle(c, lecNum);
                         const timeText = speed === 1.0 ? `${rawM}분` : `${rawM}분(${scaledM}분)`;
-
-                        let chipClass = 'bg-canvas hover:bg-slate-100 text-inkSecondary border-borderSubtle font-medium';
-                        if (isChecked) {
-                          chipClass = 'bg-sage text-white border-sage font-semibold';
-                        } else if (isCarryChip) {
-                          chipClass = 'bg-orange-50/90 hover:bg-orange-100 text-orange-900 border-orange-300 font-semibold';
-                        }
 
                         return `
                           <button
@@ -1644,19 +1649,28 @@
                             data-date="${meta.date}"
                             data-course="${c.id}"
                             data-slot-index="${slotIdx}"
-                            title="${lecNum}강 · 원본 ${rawM}분 / ${speedTxt} ${scaledM}분${isCarryChip ? ' (이월)' : ''}"
-                            class="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] tabular-nums border transition-colors ${chipClass}"
+                            title="${lecNum}강${title ? ' · ' + escapeHtml(title) : ''} · 원본 ${rawM}분 / ${speedTxt} ${scaledM}분"
+                            class="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] tabular-nums border transition-colors text-left max-w-full ${
+                              isChecked
+                                ? 'bg-sage text-white border-sage font-semibold'
+                                : isCarried
+                                ? 'bg-amber-50 hover:bg-amber-100 text-amber-900 border-amber-300 font-medium'
+                                : 'bg-canvas hover:bg-slate-100 text-inkSecondary border-borderSubtle font-medium'
+                            }"
                           >
-                            ${isChecked ? `<span class="text-[10px]">✓</span>` : ''}
+                            ${isChecked ? `<span class="text-[10px] shrink-0">✓</span>` : ''}
                             ${
-                              isCarryChip
-                                ? `<span class="px-1 py-0.2 rounded text-[9px] font-bold ${
-                                    isChecked ? 'bg-white/20 text-white' : 'bg-orange-200/80 text-orange-900'
-                                  }">이월</span>`
+                              isCarried && !isChecked
+                                ? `<span class="px-1 py-0.2 rounded text-[9px] font-bold bg-amber-500 text-white shrink-0">이월</span>`
                                 : ''
                             }
-                            <span class="${isChecked ? 'text-white' : 'text-inkPrimary font-semibold'}">${lecNum}강</span>
-                            <span class="${isChecked ? 'text-white/90' : 'text-inkMuted'}">${timeText}</span>
+                            <span class="${isChecked ? 'text-white' : 'text-inkPrimary font-semibold'} shrink-0">${lecNum}강</span>
+                            ${
+                              title
+                                ? `<span class="${isChecked ? 'text-white/95' : 'text-slate-700'} truncate">${escapeHtml(title)}</span>`
+                                : ''
+                            }
+                            <span class="${isChecked ? 'text-white/85' : 'text-inkMuted'} shrink-0">${timeText}</span>
                           </button>
                         `;
                       })
@@ -1666,8 +1680,6 @@
                       <div class="px-3 py-2.5 rounded-xl border transition-colors space-y-2 ${
                         reached
                           ? 'bg-sageLight/35 border-sageBorder'
-                          : alloc.effectiveCarry > 0
-                          ? 'bg-orange-50/25 border-orange-200/80'
                           : 'bg-white border-borderSubtle'
                       }">
                         <div class="flex items-center justify-between gap-2">
@@ -1677,8 +1689,8 @@
                               <span class="text-xs font-bold text-inkPrimary truncate">${c.name}</span>
                               <span class="text-[10px] font-bold text-slateAccent bg-slate-100 px-1.5 py-0.2 rounded tabular-nums">${rangeLabel}</span>
                               ${
-                                alloc.effectiveCarry > 0
-                                  ? `<span class="text-[10px] font-bold text-orange-800 bg-orange-100 border border-orange-200 px-1.5 py-0.2 rounded tabular-nums">이월 +${alloc.effectiveCarry}강</span>`
+                                hasTitles
+                                  ? `<button type="button" data-action="quick-review-course" data-date="${meta.date}" data-course="${c.id}" class="px-1.5 py-0.2 rounded text-[10px] font-semibold text-sage bg-sageLight hover:bg-emerald-100 border border-sageBorder transition-colors">+복습</button>`
                                   : ''
                               }
                             </div>
@@ -1711,7 +1723,7 @@
                           </div>
                         </div>
 
-                        <!-- Per-Lecture Time Chips -->
+                        <!-- Per-Lecture Chips -->
                         <div class="flex flex-wrap gap-1.5 pt-0.5">
                           ${chipsHtml}
                         </div>
@@ -1720,8 +1732,8 @@
                   }).join('')}
                 </div>
 
-                <!-- Side-by-side Daily Routine Trackers: 심슨보카 & 국어 논리 75제 -->
-                ${renderDailyRoutineTrackersHtml(meta.date, vocaEntry, logicEntry)}
+                <!-- Simpson Voca & Korean Logic 75 Trackers -->
+                ${renderVocaAndLogicHtml(meta.date, vocaAllocs[meta.date], logicAllocs[meta.date])}
 
                 <!-- Pure Self-Study (순공) Routine Checkboxes -->
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-1.5">
@@ -1777,7 +1789,7 @@
                       type="text"
                       name="title"
                       required
-                      placeholder="예: 재고자산 기출 39~41강 / 세파리 국세기본법 7~9강 / 논리 1회독 1~5번"
+                      placeholder="예: 재고자산 기출 39~41강 / 세단기 국세부과와 세법적용 / 문법300제 20강"
                       class="flex-1 px-3 py-2 rounded-lg text-xs bg-canvas border border-borderSubtle text-inkPrimary placeholder:text-slate-400 focus:outline-none focus:border-slateAccent"
                     />
                     <button
@@ -1826,15 +1838,17 @@
           .join('');
       }
 
-      function renderJanCards(vocaInfo, logicInfo) {
+      function renderJanCards(vocaAllocs, logicAllocs) {
         const todayStr = formatLocalDate(new Date());
         const filtered = JAN_DATES.filter((meta) => {
           const dayReviews = getReviewsForDate(meta.date);
-          const vocaEntry = vocaInfo.schedule[meta.date];
-          const logicEntry = logicInfo.schedule[meta.date];
           if (state.filter === 'hasReviews') return dayReviews.length > 0;
           if (state.filter === 'incomplete') {
-            return !vocaEntry.reached || !logicEntry.reached || dayReviews.some((r) => !r.completed);
+            return (
+              !vocaAllocs[meta.date].reached ||
+              !logicAllocs[meta.date].reached ||
+              (dayReviews.length > 0 && dayReviews.some((r) => !r.completed))
+            );
           }
           return true;
         });
@@ -1842,13 +1856,13 @@
         const headerBanner = `
           <div class="bg-surface border border-borderSubtle rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
-              <h2 class="text-sm font-bold text-inkPrimary">1월 심슨보카 · 국어 논리 &amp; 누적 복습 트래커 (2027.01.01 ~ 01.31)</h2>
+              <h2 class="text-sm font-bold text-inkPrimary">1월 누적 복습 &amp; 보카·논리 회독 (2027.01.01 ~ 01.31)</h2>
               <p class="text-xs text-inkMuted mt-0.5">
-                심슨보카·국어 논리 75제 회독과 12월 등록 단원의 <strong>+14일 · +30일</strong> 복습이 자동으로 이어집니다.
+                12월에 등록한 단원의 <strong>+14일 · +30일</strong> 복습과 심슨보카·국어 논리 회독 일정이 이어집니다.
               </p>
             </div>
             <span class="text-xs font-semibold text-sage bg-sageLight border border-sageBorder px-3 py-1.5 rounded-xl shrink-0 self-start sm:self-auto">
-              회독 + 밤 누적 인출
+              밤 누적 백지 인출 체크
             </span>
           </div>
         `;
@@ -1859,7 +1873,7 @@
             `
             <div class="bg-surface border border-borderSubtle rounded-2xl p-8 text-center">
               <p class="text-sm font-bold text-inkPrimary">해당 필터 조건에 맞는 1월 일정이 없습니다.</p>
-              <p class="text-xs text-inkMuted mt-1">상단의 '전체' 필터를 눌러 1월 일정을 확인하세요.</p>
+              <p class="text-xs text-inkMuted mt-1">12월 탭에서 공부한 단원을 등록하면 1월 해당 날짜에 자동으로 생성됩니다.</p>
             </div>
           `
           );
@@ -1869,10 +1883,11 @@
           .map((meta) => {
             const dayReviews = getReviewsForDate(meta.date);
             const dayTopics = getTopicsForDate(meta.date);
-            const vocaEntry = vocaInfo.schedule[meta.date];
-            const logicEntry = logicInfo.schedule[meta.date];
+            const reviewsAllDone = dayReviews.every((r) => r.completed);
             const allDone =
-              vocaEntry.reached && logicEntry.reached && dayReviews.every((r) => r.completed);
+              vocaAllocs[meta.date].reached &&
+              logicAllocs[meta.date].reached &&
+              (dayReviews.length === 0 ? true : reviewsAllDone);
             const isToday = meta.date === todayStr;
 
             let tone = 'bg-surface border-borderSubtle';
@@ -1901,10 +1916,8 @@
                   }
                 </div>
 
-                <!-- Side-by-side Daily Trackers -->
-                ${renderDailyRoutineTrackersHtml(meta.date, vocaEntry, logicEntry)}
+                ${renderVocaAndLogicHtml(meta.date, vocaAllocs[meta.date], logicAllocs[meta.date])}
 
-                <!-- Spaced Repetition Reviews -->
                 <div>
                   ${renderReviewsSectionHtml(meta.date)}
                 </div>
@@ -1954,15 +1967,15 @@
 
       function renderApp() {
         const allocations = computeAllAllocations();
-        const vocaInfo = computeVocaSchedule();
-        const logicInfo = computeLogicSchedule();
-        renderDashboard(allocations, vocaInfo, logicInfo);
+        const vocaAllocs = computeVocaAllocations();
+        const logicAllocs = computeLogicAllocations();
+        renderDashboard(allocations, vocaAllocs, logicAllocs);
         syncTabsAndFilters();
         const feed = document.getElementById('cards-feed');
         feed.innerHTML =
           state.activeTab === 'dec'
-            ? renderDecCards(allocations, vocaInfo, logicInfo)
-            : renderJanCards(vocaInfo, logicInfo);
+            ? renderDecCards(allocations, vocaAllocs, logicAllocs)
+            : renderJanCards(vocaAllocs, logicAllocs);
       }
 
       function handleAddTopic(studyDate, subject, rawTitle) {
@@ -2011,7 +2024,7 @@
         }
       }
 
-      // Playback Speed Selector
+      // Playback Speed Buttons
       document.querySelectorAll('.speed-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
           state.speed = Number(btn.dataset.speed);
@@ -2030,78 +2043,14 @@
 
         const action = actionEl.dataset.action;
 
-        if (action === 'carry-over-day') {
-          const dateKey = actionEl.dataset.date;
-          const idx = DEC_DATES.findIndex((m) => m.date === dateKey);
-          if (idx < 0 || idx >= DEC_DATES.length - 1) return;
-
-          const nextDateKey = DEC_DATES[idx + 1].date;
-          const allocations = computeAllAllocations();
-          let totalMoved = 0;
-          const movedMap = state.carryRecords[dateKey] ? { ...state.carryRecords[dateKey] } : {};
-
-          COURSE_DEFS.forEach((c) => {
-            const alloc = allocations[dateKey][c.id];
-            const moveCount = alloc.uncompleted;
-            if (moveCount > 0) {
-              state.customTargets[dateKey][c.id] = alloc.effectiveLogged;
-              state.customTargets[nextDateKey][c.id] =
-                (Number(state.customTargets[nextDateKey][c.id]) || 0) + moveCount;
-              state.carryCounts[nextDateKey][c.id] =
-                (Number(state.carryCounts[nextDateKey][c.id]) || 0) + moveCount;
-              movedMap[c.id] = (Number(movedMap[c.id]) || 0) + moveCount;
-              totalMoved += moveCount;
-            }
-          });
-
-          if (totalMoved > 0) {
-            state.carryRecords[dateKey] = movedMap;
-            saveState();
-            renderApp();
-            showToast(
-              `${formatShortDate(dateKey)} 미수강 ${totalMoved}강이 ${formatShortDate(nextDateKey)}로 이월되었습니다.`
-            );
-          }
-        } else if (action === 'revert-carry-day') {
-          const dateKey = actionEl.dataset.date;
-          const idx = DEC_DATES.findIndex((m) => m.date === dateKey);
-          const record = state.carryRecords[dateKey];
-          if (idx < 0 || idx >= DEC_DATES.length - 1 || !record) return;
-
-          const nextDateKey = DEC_DATES[idx + 1].date;
-          let totalReverted = 0;
-
-          COURSE_DEFS.forEach((c) => {
-            const moved = Number(record[c.id]) || 0;
-            if (moved > 0) {
-              state.customTargets[dateKey][c.id] =
-                (Number(state.customTargets[dateKey][c.id]) || 0) + moved;
-              state.customTargets[nextDateKey][c.id] = Math.max(
-                0,
-                (Number(state.customTargets[nextDateKey][c.id]) || 0) - moved
-              );
-              state.carryCounts[nextDateKey][c.id] = Math.max(
-                0,
-                (Number(state.carryCounts[nextDateKey][c.id]) || 0) - moved
-              );
-              totalReverted += moved;
-            }
-          });
-
-          delete state.carryRecords[dateKey];
-          saveState();
-          renderApp();
-          showToast(
-            `${formatShortDate(dateKey)}의 이월(${totalReverted}강)이 취소되어 원래 일정으로 복원되었습니다.`
-          );
-        } else if (action === 'step-lec') {
+        if (action === 'step-lec') {
           const dateKey = actionEl.dataset.date;
           const courseId = actionEl.dataset.course;
           const delta = parseInt(actionEl.dataset.delta, 10);
           const dayObj = state.decDays[dateKey];
           if (!dayObj) return;
 
-          const currentVal = Number(dayObj.lectures[courseId]) || 0;
+          const currentVal = safeInt(dayObj.lectures[courseId], 0, 0, 100);
           if (delta > 0) {
             const base = state.baselines[courseId];
             const loggedAll = getCourseLoggedInDec(courseId);
@@ -2120,7 +2069,7 @@
           const dayObj = state.decDays[dateKey];
           if (!dayObj || isNaN(slotIdx)) return;
 
-          const currentVal = Number(dayObj.lectures[courseId]) || 0;
+          const currentVal = safeInt(dayObj.lectures[courseId], 0, 0, 100);
           dayObj.lectures[courseId] = slotIdx === currentVal ? slotIdx - 1 : slotIdx;
           saveState();
           renderApp();
@@ -2133,62 +2082,34 @@
           state.decDays[dateKey].lectures[courseId] = alloc.effectiveTarget;
           saveState();
           renderApp();
-        } else if (action === 'click-voca-chip') {
+        } else if (action === 'carry-over-day') {
           const dateKey = actionEl.dataset.date;
-          const slotIdx = parseInt(actionEl.dataset.slotIndex, 10);
-          if (isNaN(slotIdx)) return;
-          const currentVal = Math.max(0, Number(state.vocaLogged[dateKey]) || 0);
-          state.vocaLogged[dateKey] = slotIdx === currentVal ? slotIdx - 1 : slotIdx;
-          saveState();
-          renderApp();
-        } else if (action === 'step-voca') {
-          const dateKey = actionEl.dataset.date;
-          const delta = parseInt(actionEl.dataset.delta, 10);
-          const currentVal = Math.max(0, Number(state.vocaLogged[dateKey]) || 0);
-          state.vocaLogged[dateKey] = Math.max(0, currentVal + delta);
-          saveState();
-          renderApp();
-        } else if (action === 'schedule-voca-review') {
-          const dateKey = actionEl.dataset.date;
-          const vocaInfo = computeVocaSchedule();
-          const entry = vocaInfo.schedule[dateKey];
-          if (!entry) return;
-          const title = `심슨보카 ${entry.rangeLabel}`;
-          const duplicate = state.topics.some(
-            (t) => t.studyDate === dateKey && t.subject === '영어' && t.title === title
-          );
-          if (duplicate) {
-            showToast(`"${title}"은(는) 이미 복습 일정에 등록되어 있습니다.`);
-            return;
+          const allocations = computeAllAllocations();
+          const dayAlloc = allocations[dateKey];
+          if (!dayAlloc || !state.carryOvers[dateKey]) return;
+
+          let totalMoved = 0;
+          COURSE_DEFS.forEach((c) => {
+            const a = dayAlloc[c.id];
+            const unwatched = Math.max(0, a.effectiveTarget - a.effectiveLogged);
+            if (unwatched > 0) {
+              state.carryOvers[dateKey][c.id] += unwatched;
+              totalMoved += unwatched;
+            }
+          });
+
+          if (totalMoved > 0) {
+            saveState();
+            renderApp();
+            showToast(`${formatShortDate(dateKey)} 미수강 ${totalMoved}강이 다음 날로 이월되었습니다.`);
           }
-          handleAddTopic(dateKey, '영어', title);
-        } else if (action === 'step-logic') {
+        } else if (action === 'undo-carry-over') {
           const dateKey = actionEl.dataset.date;
-          const delta = parseInt(actionEl.dataset.delta, 10);
-          const currentVal = Math.max(0, Number(state.logicLogged[dateKey]) || 0);
-          state.logicLogged[dateKey] = Math.max(0, currentVal + delta);
+          if (!state.carryOvers[dateKey]) return;
+          state.carryOvers[dateKey] = createEmptyCourseMap();
           saveState();
           renderApp();
-        } else if (action === 'fill-logic-min') {
-          const dateKey = actionEl.dataset.date;
-          const currentVal = Math.max(0, Number(state.logicLogged[dateKey]) || 0);
-          state.logicLogged[dateKey] = Math.max(currentVal, state.logicBaseline.dailyMin);
-          saveState();
-          renderApp();
-        } else if (action === 'schedule-logic-review') {
-          const dateKey = actionEl.dataset.date;
-          const logicInfo = computeLogicSchedule();
-          const entry = logicInfo.schedule[dateKey];
-          if (!entry) return;
-          const title = `논리 ${entry.rangeLabel}`;
-          const duplicate = state.topics.some(
-            (t) => t.studyDate === dateKey && t.subject === '국어' && t.title === title
-          );
-          if (duplicate) {
-            showToast(`"${title}"은(는) 이미 복습 일정에 등록되어 있습니다.`);
-            return;
-          }
-          handleAddTopic(dateKey, '국어', title);
+          showToast(`${formatShortDate(dateKey)} 강의 이월이 취소되었습니다.`);
         } else if (action === 'complete-entire-day') {
           const dateKey = actionEl.dataset.date;
           const meta = DEC_DATES.find((m) => m.date === dateKey);
@@ -2198,18 +2119,10 @@
           const allocations = computeAllAllocations();
           COURSE_DEFS.forEach((c) => {
             const t = allocations[dateKey][c.id].effectiveTarget;
-            dayObj.lectures[c.id] = Math.max(Number(dayObj.lectures[c.id]) || 0, t);
+            dayObj.lectures[c.id] = Math.max(safeInt(dayObj.lectures[c.id], 0, 0, 100), t);
           });
-
-          state.vocaLogged[dateKey] = Math.max(
-            Number(state.vocaLogged[dateKey]) || 0,
-            state.vocaBaseline.dailyTarget
-          );
-          state.logicLogged[dateKey] = Math.max(
-            Number(state.logicLogged[dateKey]) || 0,
-            state.logicBaseline.dailyMin
-          );
-
+          state.vocaDays[dateKey] = Math.max(safeInt(state.vocaDays[dateKey], 0, 0, 48), state.vocaBase.dailyTarget);
+          state.logicDays[dateKey] = Math.max(safeInt(state.logicDays[dateKey], 0, 0, 300), state.logicBase.dailyMin);
           meta.routines.forEach((r) => {
             dayObj.routines[r.key] = true;
           });
@@ -2219,9 +2132,57 @@
 
           saveState();
           renderApp();
-          showToast(
-            `${meta.shortLabel}(${meta.dow}) 인강, 심슨보카, 국어 논리, 순공·복습이 일괄 완료되었습니다.`
-          );
+          showToast(`${meta.shortLabel}(${meta.dow}) 인강·보카·논리·순공·복습이 일괄 완료되었습니다.`);
+        } else if (action === 'step-voca') {
+          const dateKey = actionEl.dataset.date;
+          const delta = parseInt(actionEl.dataset.delta, 10);
+          state.vocaDays[dateKey] = safeInt((state.vocaDays[dateKey] || 0) + delta, 0, 0, 48);
+          saveState();
+          renderApp();
+        } else if (action === 'click-voca-chip') {
+          const dateKey = actionEl.dataset.date;
+          const slotIdx = parseInt(actionEl.dataset.slotIndex, 10);
+          const cur = safeInt(state.vocaDays[dateKey], 0, 0, 48);
+          state.vocaDays[dateKey] = slotIdx === cur ? slotIdx - 1 : slotIdx;
+          saveState();
+          renderApp();
+        } else if (action === 'step-logic') {
+          const dateKey = actionEl.dataset.date;
+          const delta = parseInt(actionEl.dataset.delta, 10);
+          state.logicDays[dateKey] = safeInt((state.logicDays[dateKey] || 0) + delta, 0, 0, 300);
+          saveState();
+          renderApp();
+        } else if (action === 'quick-review-voca') {
+          const dateKey = actionEl.dataset.date;
+          const vocaAllocs = computeVocaAllocations();
+          const va = vocaAllocs[dateKey];
+          if (!va || !va.items.length) return;
+          const first = va.items[0];
+          const last = va.items[va.items.length - 1];
+          const title =
+            first.round === last.round
+              ? `심슨보카 ${first.round}회독 Day ${first.day}${va.items.length > 1 ? `~${last.day}` : ''}`
+              : `심슨보카 ${first.round}회독 Day ${first.day} → ${last.round}회독 Day ${last.day}`;
+          handleAddTopic(dateKey, '영어', title);
+        } else if (action === 'quick-review-logic') {
+          const dateKey = actionEl.dataset.date;
+          const logicAllocs = computeLogicAllocations();
+          const la = logicAllocs[dateKey];
+          if (!la) return;
+          handleAddTopic(dateKey, '국어', `국어 논리 75제 ${la.rangeText}`);
+        } else if (action === 'quick-review-course') {
+          const dateKey = actionEl.dataset.date;
+          const courseId = actionEl.dataset.course;
+          const course = COURSE_DEFS.find((x) => x.id === courseId);
+          const allocations = computeAllAllocations();
+          const alloc = allocations[dateKey] && allocations[dateKey][courseId];
+          if (!course || !alloc || !alloc.lecNums.length) return;
+
+          const parts = alloc.lecNums.map((n) => {
+            const t = getLectureTitle(course, n);
+            return t ? `${n}강 ${t}` : `${n}강`;
+          });
+          handleAddTopic(dateKey, course.subject, `${course.name} ${parts.join(' / ')}`);
         } else if (action === 'delete-topic') {
           const topicId = actionEl.dataset.topicId;
           if (topicId) handleDeleteTopic(topicId);
@@ -2281,30 +2242,23 @@
         renderApp();
       });
 
-      document.getElementById('voca-baseline-box').addEventListener('input', (e) => {
+      document.getElementById('extra-baseline-grid').addEventListener('input', (e) => {
         const input = e.target;
-        const field = input.dataset.vocaField;
-        if (!field) return;
+        const type = input.dataset.extraType;
+        const field = input.dataset.extraField;
+        if (!type || !field) return;
         const val = parseInt(input.value, 10);
         if (isNaN(val)) return;
-        if (field === 'round') state.vocaBaseline.round = Math.max(1, val);
-        if (field === 'done') state.vocaBaseline.done = Math.max(0, val);
-        if (field === 'total') state.vocaBaseline.total = Math.max(1, val);
-        if (field === 'dailyTarget') state.vocaBaseline.dailyTarget = Math.max(1, Math.min(10, val));
-        saveState();
-        renderApp();
-      });
 
-      document.getElementById('logic-baseline-box').addEventListener('input', (e) => {
-        const input = e.target;
-        const field = input.dataset.logicField;
-        if (!field) return;
-        const val = parseInt(input.value, 10);
-        if (isNaN(val)) return;
-        if (field === 'round') state.logicBaseline.round = Math.max(1, val);
-        if (field === 'done') state.logicBaseline.done = Math.max(0, val);
-        if (field === 'total') state.logicBaseline.total = Math.max(1, val);
-        if (field === 'dailyMin') state.logicBaseline.dailyMin = Math.max(1, Math.min(50, val));
+        if (type === 'voca') {
+          if (field === 'round') state.vocaBase.round = safeInt(val, 3, 1, 99);
+          else if (field === 'done') state.vocaBase.done = safeInt(val, 4, 0, state.vocaBase.total);
+          else if (field === 'dailyTarget') state.vocaBase.dailyTarget = safeInt(val, 2, 1, 20);
+        } else if (type === 'logic') {
+          if (field === 'round') state.logicBase.round = safeInt(val, 1, 1, 99);
+          else if (field === 'done') state.logicBase.done = safeInt(val, 0, 0, state.logicBase.total);
+          else if (field === 'dailyMin') state.logicBase.dailyMin = safeInt(val, 5, 1, 50);
+        }
         saveState();
         renderApp();
       });
@@ -2339,7 +2293,7 @@
           a.click();
           document.body.removeChild(a);
           URL.revokeObjectURL(url);
-          showToast('현재 진도, 심슨보카, 국어 논리 및 복습 데이터가 JSON으로 저장되었습니다.');
+          showToast('현재 진도 및 자동 복습 데이터가 JSON 파일로 저장되었습니다.');
         } catch (err) {
           console.error(err);
           showToast('백업 파일 생성 중 오류가 발생했습니다.');
@@ -2357,7 +2311,7 @@
             if (!parsed || typeof parsed !== 'object' || !parsed.decDays) {
               throw new Error('Invalid format');
             }
-            state = normalizeParsedState(parsed);
+            state = sanitizeState(parsed);
             saveState();
             renderApp();
             showToast('백업 데이터를 성공적으로 복원했습니다.');
@@ -2394,7 +2348,7 @@
         renderApp();
         resetModal.classList.add('hidden');
         resetModal.classList.remove('flex');
-        showToast('초기 기준(73/213강 · 심슨보카 3회독 4Day · 국어 논리 1회독 0문제)으로 초기화되었습니다.');
+        showToast('초기 기준 진도(73/222강 · 보카 3회독 4 Day) 상태로 초기화되었습니다.');
       });
 
       // Boot
