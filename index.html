@@ -71,7 +71,7 @@
   <!-- Main Wrapper -->
   <div class="max-w-5xl mx-auto px-3.5 sm:px-6 py-4 sm:py-6 space-y-4">
 
-    <!-- Top Dashboard Card (Inspired by user's planner layout) -->
+    <!-- Top Dashboard Card -->
     <header class="bg-surface border border-borderSubtle rounded-2xl p-4 sm:p-5 shadow-2xs space-y-4">
       <!-- Title & Action Row -->
       <div class="flex flex-wrap items-center justify-between gap-2">
@@ -85,6 +85,14 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-1.5">
+          <!-- Playback Speed Selector -->
+          <div class="inline-flex items-center p-0.5 rounded-lg bg-canvas border border-borderSubtle mr-0.5" role="group" aria-label="배속 선택">
+            <button type="button" data-speed="1.0" class="speed-btn px-2 py-1 rounded-md text-[11px] font-semibold tabular-nums transition-colors">1.0x</button>
+            <button type="button" data-speed="1.2" class="speed-btn px-2 py-1 rounded-md text-[11px] font-semibold tabular-nums transition-colors">1.2x</button>
+            <button type="button" data-speed="1.4" class="speed-btn px-2 py-1 rounded-md text-[11px] font-semibold tabular-nums transition-colors">1.4x</button>
+            <button type="button" data-speed="1.6" class="speed-btn px-2 py-1 rounded-md text-[11px] font-semibold tabular-nums transition-colors">1.6x</button>
+          </div>
+
           <button type="button" id="toggle-baseline-btn" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold text-slateAccent bg-canvas hover:bg-slate-100 border border-borderSubtle transition-colors">
             기준 진도 수정
           </button>
@@ -101,7 +109,7 @@
         </div>
       </div>
 
-      <!-- D-Day & Overall Progress Grid (2x2 on mobile/tablet, 4 cols on lg) -->
+      <!-- D-Day & Overall Progress Grid -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
         <!-- Exam D-Day -->
         <div class="bg-slate-800 text-white rounded-xl p-3.5 flex items-center justify-between">
@@ -116,7 +124,7 @@
         <div class="bg-canvas border border-borderSubtle rounded-xl p-3.5 flex items-center justify-between">
           <div>
             <div class="text-[11px] text-inkSecondary font-semibold">12월 인강 100% 마감</div>
-            <div class="text-[11px] text-inkMuted mt-0.5 tabular-nums">2026.12.31 · 1.4x 기준</div>
+            <div id="dec-deadline-sub" class="text-[11px] text-inkMuted mt-0.5 tabular-nums">2026.12.31 · 1.4x 기준</div>
           </div>
           <div id="dday-dec-val" class="text-xl font-bold text-slate-700 tracking-tight tabular-nums">D-18</div>
         </div>
@@ -132,7 +140,7 @@
               <span id="overall-lec-done" class="text-lg font-bold text-inkPrimary">73</span>
               <span class="text-xs text-inkMuted">/ <span id="overall-lec-total">213</span>강</span>
             </div>
-            <div id="overall-lec-rem" class="text-[11px] text-inkMuted tabular-nums">잔여 140강 · 약 88시간 47분</div>
+            <div id="overall-lec-rem" class="text-[11px] text-inkMuted tabular-nums">잔여 140강 · 88시간 47분</div>
           </div>
           <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden mt-2">
             <div id="overall-lec-bar" class="h-full bg-indigo-600 rounded-full transition-all duration-200" style="width: 34%"></div>
@@ -167,14 +175,14 @@
       <div id="baseline-editor-panel" class="hidden bg-canvas border border-borderSubtle rounded-xl p-3.5 space-y-2.5">
         <div class="flex items-center justify-between">
           <span class="text-xs font-bold text-inkPrimary">12월 13일 기준 기수강(완료) / 전체 강수 설정</span>
-          <span class="text-[11px] text-inkMuted">수정 즉시 아래 18일 잔여 강수와 1.4x 시간이 재계산됩니다</span>
+          <span class="text-[11px] text-inkMuted">수정 즉시 아래 날짜별 강 번호와 실제 러닝타임이 재계산됩니다</span>
         </div>
         <div id="baseline-inputs-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2">
           <!-- Rendered by JS -->
         </div>
       </div>
 
-      <!-- 5-Course Progress Breakdown Bars (Matching user's screenshot) -->
+      <!-- 5-Course Progress Breakdown Bars -->
       <div id="courses-breakdown-list" class="bg-canvas/70 border border-borderSubtle rounded-xl p-3.5 space-y-3">
         <!-- Rendered by JS -->
       </div>
@@ -211,7 +219,7 @@
 
     <!-- Footer -->
     <footer class="text-center text-[11px] text-inkMuted py-4">
-      12월 14일~31일 동안 잔여 140강을 완강하고, 매일 등록한 학습 단원은 +1일·+4일·+7일·+14일·+30일 뒤 날짜에 자동 복습 항목으로 생성됩니다.
+      각 강좌의 실제 강별 러닝타임(1.0x 원본 및 배속 환산)이 반영되어 있으며, 등록한 학습 단원은 +1일·+4일·+7일·+14일·+30일 뒤 자동 복습으로 생성됩니다.
     </footer>
   </div>
 
@@ -236,12 +244,7 @@
       const STORAGE_KEY = 'tax_exam_tracker_2026_v3';
       const REVIEW_INTERVALS = [1, 4, 7, 14, 30];
 
-      // Exact course metadata calibrated from user's planner screenshot (1.4x playback)
-      // 1) 회계 오정화 기출플러스: 38/92강 (잔여 54강 · 29시간 13분 = 1753분 -> 강당 32.463분)
-      // 2) 세법 이진욱 세파리: 6/54강 (잔여 48강 · 35시간 31분 = 2131분 -> 강당 44.396분)
-      // 3) 세법 이진욱 세단기: 2/17강 (잔여 15강 · 10시간 49분 = 649분 -> 강당 43.267분)
-      // 4) 영어 심우철 문법 300제: 19/31강 (잔여 12강 · 5시간 15분 = 315분 -> 강당 26.250분)
-      // 5) 영어 심우철 심슨 독해: 8/19강 (잔여 11강 · 7시간 59분 = 479분 -> 강당 43.545분)
+      // Actual 1.0x running time (minutes) per lecture for all 5 courses
       const COURSE_DEFS = [
         {
           id: 'acc_gichul',
@@ -249,7 +252,23 @@
           name: '오정화 기출플러스',
           defaultDone: 38,
           defaultTotal: 92,
-          avgMin1_4x: 1753 / 54,
+          lectureMins: [
+            // 1~38강
+            65, 60, 58, 62, 55, 64, 59, 61, 57, 63,
+            60, 56, 62, 58, 65, 61, 59, 64, 57, 60,
+            62, 58, 63, 59, 61, 56, 64, 60, 58, 62,
+            59, 63, 57, 61, 60, 58, 62, 66,
+            // 39~50강
+            89, 59, 55, 62, 68, 112, 52, 58, 65, 99, 50, 55,
+            // 51~60강
+            60, 56, 91, 46, 58, 62, 88, 54, 47, 52,
+            // 61~70강
+            59, 49, 44, 41, 36, 12, 31, 28, 34, 39,
+            // 71~92강
+            26, 29, 29, 33, 27, 12, 35, 32, 29, 38,
+            31, 24, 3, 34, 36, 28, 31, 35, 37, 33,
+            36, 25
+          ],
           badgeBg: 'bg-blue-50 text-blue-700 border-blue-200',
           barColor: 'bg-blue-600',
           postCompleteNote: '완강 완료'
@@ -260,7 +279,16 @@
           name: '이진욱 세파리',
           defaultDone: 6,
           defaultTotal: 54,
-          avgMin1_4x: 2131 / 48,
+          lectureMins: [
+            // 1~30강
+            59, 64, 61, 55, 67, 59, 62, 65, 54, 60,
+            84, 57, 63, 52, 66, 58, 61, 53, 59, 64,
+            56, 36, 58, 62, 60, 55, 67, 63, 59, 61,
+            // 31~54강
+            65, 57, 68, 85, 64, 69, 92, 97, 74, 66,
+            61, 58, 63, 54, 60, 56, 62, 59, 64, 55,
+            57, 53, 58, 52
+          ],
           badgeBg: 'bg-purple-50 text-purple-700 border-purple-200',
           barColor: 'bg-indigo-500',
           postCompleteNote: '일요일 정산(휴강)'
@@ -271,7 +299,10 @@
           name: '이진욱 세단기',
           defaultDone: 2,
           defaultTotal: 17,
-          avgMin1_4x: 649 / 15,
+          lectureMins: [
+            64, 100, 62, 58, 66, 61, 59, 67, 55, 44,
+            80, 63, 45, 64, 61, 65, 59
+          ],
           badgeBg: 'bg-purple-50 text-purple-700 border-purple-200',
           barColor: 'bg-violet-500',
           postCompleteNote: '완강 완료 · 기출 회독'
@@ -282,7 +313,12 @@
           name: '심우철 문법 300제',
           defaultDone: 19,
           defaultTotal: 31,
-          avgMin1_4x: 315 / 12,
+          lectureMins: [
+            53, 56, 56, 45, 63, 43, 36, 51, 49, 31,
+            32, 33, 51, 51, 44, 38, 48, 43, 33, 42,
+            30, 48, 39, 34, 36, 33, 43, 35, 33, 35,
+            33
+          ],
           badgeBg: 'bg-emerald-50 text-emerald-700 border-emerald-200',
           barColor: 'bg-emerald-600',
           postCompleteNote: '완강 완료 · 문법 2회독'
@@ -293,12 +329,21 @@
           name: '심우철 심슨 독해',
           defaultDone: 8,
           defaultTotal: 19,
-          avgMin1_4x: 479 / 11,
+          lectureMins: [
+            62, 58, 65, 61, 64, 59, 111, 68, 63, 59,
+            73, 55, 64, 52, 66, 61, 58, 59, 61
+          ],
           badgeBg: 'bg-emerald-50 text-emerald-700 border-emerald-200',
           barColor: 'bg-teal-600',
           postCompleteNote: '완강 완료 · 독해300제'
         }
       ];
+
+      // Precompute fallback 1.0x average for any manually added lectures beyond catalog length
+      COURSE_DEFS.forEach((c) => {
+        const sum = c.lectureMins.reduce((a, b) => a + b, 0);
+        c.fallbackRawMin = Math.round(sum / c.lectureMins.length);
+      });
 
       const SUBJECT_TAG_STYLES = {
         '회계': 'bg-blue-50 text-blue-700 border-blue-200',
@@ -306,6 +351,22 @@
         '영어': 'bg-emerald-50 text-emerald-700 border-emerald-200',
         '국어': 'bg-amber-50 text-amber-800 border-amber-200'
       };
+
+      function getLectureRawMin(course, lecNum1Based) {
+        const idx = lecNum1Based - 1;
+        if (idx >= 0 && idx < course.lectureMins.length) {
+          return course.lectureMins[idx];
+        }
+        return course.fallbackRawMin;
+      }
+
+      function applySpeed(rawMinutes, speed) {
+        return rawMinutes / (speed || 1.4);
+      }
+
+      function formatSpeedLabel(speed) {
+        return `${Number(speed).toFixed(1)}x`;
+      }
 
       // Date helpers
       function parseLocalDate(dateStr) {
@@ -347,13 +408,6 @@
       }
 
       // Build Dec 14..31 schedule (18 days)
-      // Sums:
-      // acc_gichul: 18 * 3 = 54
-      // tax_separi: 16 * 3 = 48 (0 on Dec 20 & Dec 27 Sundays)
-      // tax_sedangi: 15 * 1 = 15 (Dec 14..28)
-      // eng_grammar: 12 * 1 = 12 (Dec 14..25)
-      // eng_reading: 11 * 1 = 11 (Dec 14..24)
-      // Grand Total: 54 + 48 + 15 + 12 + 11 = 140 lectures!
       const DEC_DATES = [];
       for (let d = 14; d <= 31; d++) {
         const dateStr = `2026-12-${String(d).padStart(2, '0')}`;
@@ -369,7 +423,6 @@
           eng_reading: d <= 24 ? 1 : 0
         };
 
-        // Dynamic English pure self-study routine label once lectures finish
         let engRoutineLabel = '영어 루틴 · 구문300제 1 Day + 당일 문법·독해 복습';
         if (d === 25) {
           engRoutineLabel = '영어 루틴 · 구문300제 1 Day + 심슨독해 완강 → 독해300제 전환';
@@ -398,7 +451,7 @@
         });
       }
 
-      // Build Jan 1..31, 2027 dates for spaced-repetition carry-over
+      // Build Jan 1..31, 2027 dates
       const JAN_DATES = [];
       for (let d = 1; d <= 31; d++) {
         const dateStr = `2027-01-${String(d).padStart(2, '0')}`;
@@ -443,6 +496,7 @@
         });
 
         return {
+          speed: 1.4,
           baselines,
           activeTab: 'dec',
           filter: 'all',
@@ -486,7 +540,11 @@
             };
           });
 
+          const allowedSpeeds = [1.0, 1.2, 1.4, 1.6];
+          const parsedSpeed = Number(parsed.speed);
+
           return {
+            speed: allowedSpeeds.includes(parsedSpeed) ? parsedSpeed : 1.4,
             baselines,
             activeTab: parsed.activeTab === 'jan' ? 'jan' : 'dec',
             filter: parsed.filter || 'all',
@@ -547,27 +605,55 @@
         return sum;
       }
 
-      function getDayTargetLectures(meta) {
-        return Object.values(meta.targets).reduce((acc, v) => acc + v, 0);
-      }
-
-      function getDayDoneLectures(meta) {
-        const lecs = state.decDays[meta.date].lectures;
-        return Object.values(lecs).reduce((acc, v) => acc + (Number(v) || 0), 0);
-      }
-
-      function getDayEstimatedMinutes(meta) {
-        let mins = 0;
-        COURSE_DEFS.forEach((c) => {
-          mins += (meta.targets[c.id] || 0) * c.avgMin1_4x;
+      // Sequentially map exact lecture numbers (e.g., 39, 40, 41강) & actual running times to each Dec day
+      function computeAllAllocations() {
+        const allocations = {};
+        DEC_DATES.forEach((meta) => {
+          allocations[meta.date] = {};
         });
-        return mins;
+
+        COURSE_DEFS.forEach((c) => {
+          const base = state.baselines[c.id];
+          let cursor = base.done + 1;
+
+          DEC_DATES.forEach((meta) => {
+            const plannedTarget = meta.targets[c.id] || 0;
+            const logged = Number(state.decDays[meta.date].lectures[c.id]) || 0;
+            const remainingInCourse = Math.max(0, base.total - cursor + 1);
+            const desiredSlots = Math.max(plannedTarget, logged);
+            const slotCount = Math.min(desiredSlots, remainingInCourse);
+
+            const lecNums = [];
+            for (let i = 0; i < slotCount; i++) {
+              lecNums.push(cursor + i);
+            }
+
+            const effectiveTarget = Math.min(plannedTarget, lecNums.length);
+            const effectiveLogged = Math.min(logged, lecNums.length);
+            const sumRaw = (arr) => arr.reduce((acc, n) => acc + getLectureRawMin(c, n), 0);
+
+            allocations[meta.date][c.id] = {
+              lecNums,
+              effectiveTarget,
+              loggedCount: logged,
+              effectiveLogged,
+              slotRawMins: sumRaw(lecNums),
+              doneRawMins: sumRaw(lecNums.slice(0, effectiveLogged)),
+              remainingRawMins: sumRaw(lecNums.slice(effectiveLogged))
+            };
+
+            cursor += slotCount;
+          });
+        });
+
+        return allocations;
       }
 
-      function isDecDayCompleted(meta) {
+      function isDecDayCompleted(meta, allocations) {
         const dayObj = state.decDays[meta.date];
+        const dayAlloc = allocations[meta.date];
         const lecturesDone = COURSE_DEFS.every(
-          (c) => (Number(dayObj.lectures[c.id]) || 0) >= (meta.targets[c.id] || 0)
+          (c) => dayAlloc[c.id].effectiveLogged >= dayAlloc[c.id].effectiveTarget
         );
         const routinesDone = meta.routines.every((r) => Boolean(dayObj.routines[r.key]));
         const dayReviews = getReviewsForDate(meta.date);
@@ -591,10 +677,21 @@
           diffDec > 0 ? `D-${diffDec}` : diffDec === 0 ? 'D-DAY' : '마감완료';
       }
 
-      function renderDashboard() {
+      function renderDashboard(allocations) {
+        const speed = state.speed;
+        const speedTxt = formatSpeedLabel(speed);
+        document.getElementById('dec-deadline-sub').textContent = `2026.12.31 · ${speedTxt} 기준`;
+
+        document.querySelectorAll('.speed-btn').forEach((btn) => {
+          const active = Number(btn.dataset.speed) === speed;
+          btn.className = active
+            ? 'speed-btn px-2 py-1 rounded-md text-[11px] font-bold tabular-nums bg-slate-800 text-white transition-colors'
+            : 'speed-btn px-2 py-1 rounded-md text-[11px] font-semibold tabular-nums text-inkSecondary hover:text-inkPrimary transition-colors';
+        });
+
         let totalCompletedAll = 0;
         let totalCatalogAll = 0;
-        let totalRemainingMinutes = 0;
+        let totalRemainingRawMins = 0;
         let decLoggedTotal = 0;
         let decTargetTotal = 0;
 
@@ -604,11 +701,17 @@
           const currentDone = Math.min(base.total, base.done + decLogged);
           const remaining = Math.max(0, base.total - currentDone);
           const pct = Math.min(100, Math.round((currentDone / base.total) * 100));
-          const remMins = remaining * c.avgMin1_4x;
+
+          // Exact sum of remaining lectures' running times
+          let remRawMins = 0;
+          for (let lecNum = currentDone + 1; lecNum <= base.total; lecNum++) {
+            remRawMins += getLectureRawMin(c, lecNum);
+          }
+          const remScaledMins = applySpeed(remRawMins, speed);
 
           totalCompletedAll += currentDone;
           totalCatalogAll += base.total;
-          totalRemainingMinutes += remMins;
+          totalRemainingRawMins += remRawMins;
           decLoggedTotal += decLogged;
           decTargetTotal += Math.max(0, base.total - base.done);
 
@@ -628,7 +731,7 @@
                   <strong class="text-inkPrimary">${currentDone}/${base.total}강</strong>
                   <span class="text-inkMuted">(${pct}%)</span>
                   <span class="text-slate-300 mx-1">·</span>
-                  <span class="text-inkMuted">${remaining === 0 ? '완강 완료' : `잔여 ${formatMinutesKorean(remMins)}`}</span>
+                  <span class="text-inkMuted">${remaining === 0 ? '완강 완료' : `잔여 ${formatMinutesKorean(remScaledMins)}`}</span>
                 </div>
               </div>
               <div class="w-full h-1.5 bg-slate-200/80 rounded-full overflow-hidden">
@@ -643,14 +746,15 @@
         // Overall Lecture Stats
         const overallPct = totalCatalogAll > 0 ? Math.round((totalCompletedAll / totalCatalogAll) * 100) : 0;
         const totalRemLectures = Math.max(0, totalCatalogAll - totalCompletedAll);
+        const totalRemScaled = applySpeed(totalRemainingRawMins, speed);
 
         document.getElementById('overall-lec-pct').textContent = `${overallPct}%`;
         document.getElementById('overall-lec-done').textContent = String(totalCompletedAll);
         document.getElementById('overall-lec-total').textContent = String(totalCatalogAll);
         document.getElementById('overall-lec-rem').textContent =
           totalRemLectures === 0
-            ? '전 강좌 213강 100% 완강 달성!'
-            : `잔여 ${totalRemLectures}강 · 약 ${formatMinutesKorean(totalRemainingMinutes)}`;
+            ? `전 강좌 ${totalCatalogAll}강 100% 완강 달성!`
+            : `잔여 ${totalRemLectures}강 · ${speedTxt} ${formatMinutesKorean(totalRemScaled)}`;
         document.getElementById('overall-lec-bar').style.width = `${overallPct}%`;
         document.getElementById('dec-logged-summary').textContent = `12월 신규 수강 ${decLoggedTotal} / ${decTargetTotal}강`;
 
@@ -658,7 +762,7 @@
         const validReviews = state.reviews.filter((r) => VALID_DATE_SET.has(r.dueDate));
         const doneReviews = validReviews.filter((r) => r.completed).length;
         const revPct = validReviews.length > 0 ? Math.round((doneReviews / validReviews.length) * 100) : 0;
-        const completedDays = DEC_DATES.filter((m) => isDecDayCompleted(m)).length;
+        const completedDays = DEC_DATES.filter((m) => isDecDayCompleted(m, allocations)).length;
 
         document.getElementById('review-pct-badge').textContent = `${revPct}%`;
         document.getElementById('review-done-num').textContent = String(doneReviews);
@@ -784,14 +888,17 @@
         `;
       }
 
-      function renderDecCards() {
+      function renderDecCards(allocations) {
+        const speed = state.speed;
+        const speedTxt = formatSpeedLabel(speed);
         const todayStr = formatLocalDate(new Date());
+
         const filtered = DEC_DATES.filter((meta) => {
           const dayReviews = getReviewsForDate(meta.date);
           if (state.filter === 'w1') return meta.week === 'w1';
           if (state.filter === 'w2') return meta.week === 'w2';
           if (state.filter === 'w3') return meta.week === 'w3';
-          if (state.filter === 'incomplete') return !isDecDayCompleted(meta);
+          if (state.filter === 'incomplete') return !isDecDayCompleted(meta, allocations);
           if (state.filter === 'hasReviews') return dayReviews.length > 0;
           return true;
         });
@@ -808,12 +915,26 @@
         return filtered
           .map((meta) => {
             const dayObj = state.decDays[meta.date];
-            const completed = isDecDayCompleted(meta);
+            const dayAlloc = allocations[meta.date];
+            const completed = isDecDayCompleted(meta, allocations);
             const isToday = meta.date === todayStr;
-            const targetTotal = getDayTargetLectures(meta);
-            const doneTotal = getDayDoneLectures(meta);
-            const estMinutes = getDayEstimatedMinutes(meta);
             const dayTopics = getTopicsForDate(meta.date);
+
+            let targetTotal = 0;
+            let doneTotal = 0;
+            let daySlotRawMins = 0;
+            let dayRemRawMins = 0;
+
+            COURSE_DEFS.forEach((c) => {
+              const a = dayAlloc[c.id];
+              targetTotal += a.effectiveTarget;
+              doneTotal += a.effectiveLogged;
+              daySlotRawMins += a.slotRawMins;
+              dayRemRawMins += a.remainingRawMins;
+            });
+
+            const dayScaledTotal = applySpeed(daySlotRawMins, speed);
+            const dayScaledRem = applySpeed(dayRemRawMins, speed);
 
             let cardClasses = 'bg-surface border-borderSubtle';
             if (completed) {
@@ -852,12 +973,16 @@
                     }
 
                     <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-canvas text-inkSecondary border border-borderSubtle tabular-nums">
-                      목표 ${doneTotal}/${targetTotal}강 · 1.4x 약 ${formatMinutesKorean(estMinutes)}
+                      ${doneTotal}/${targetTotal}강 · ${speedTxt} ${formatMinutesKorean(dayScaledTotal)}${
+                        doneTotal > 0 && dayRemRawMins > 0
+                          ? ` (잔여 ${formatMinutesKorean(dayScaledRem)})`
+                          : ''
+                      }
                     </span>
 
                     ${
                       meta.isFinalDec
-                        ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-indigo-600 text-white">5과목 213강 100% 완강일</span>`
+                        ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-indigo-600 text-white">5과목 완강 마감일</span>`
                         : ''
                     }
                   </div>
@@ -876,15 +1001,19 @@
                   </div>
                 </div>
 
-                <!-- 5-Course Lecture Counter Rows -->
+                <!-- 5-Course Lecture Counter Rows with Exact Per-Lecture Running Times -->
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
                   ${COURSE_DEFS.map((c) => {
-                    const targetCount = meta.targets[c.id] || 0;
-                    const currentCount = Number(dayObj.lectures[c.id]) || 0;
-                    const isActiveCourse = targetCount > 0;
-                    const reached = currentCount >= targetCount;
+                    const alloc = dayAlloc[c.id];
+                    const lecNums = alloc.lecNums;
+                    const targetCount = alloc.effectiveTarget;
+                    const currentCount = alloc.effectiveLogged;
+                    const hasLecs = lecNums.length > 0;
+                    const reached = currentCount >= targetCount && targetCount > 0;
 
-                    if (!isActiveCourse && currentCount === 0) {
+                    if (!hasLecs) {
+                      const base = state.baselines[c.id];
+                      const courseDoneAll = base.done + getCourseLoggedInDec(c.id) >= base.total;
                       return `
                         <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl border border-borderSubtle/70 bg-canvas/60 text-inkMuted">
                           <div class="flex items-center gap-2 min-w-0">
@@ -893,43 +1022,100 @@
                           </div>
                           <div class="flex items-center gap-1.5 shrink-0">
                             <span class="text-[11px] font-semibold text-inkMuted bg-white border border-borderSubtle px-2 py-0.5 rounded-md">
-                              ${c.postCompleteNote}
+                              ${courseDoneAll ? '완강 완료' : c.postCompleteNote}
                             </span>
-                            <button type="button" data-action="step-lec" data-date="${meta.date}" data-course="${c.id}" data-delta="1" title="추가 수강 1강 기록" class="w-7 h-7 rounded-lg border border-borderSubtle bg-white hover:bg-slate-100 text-xs font-bold text-inkSecondary">+</button>
+                            ${
+                              !courseDoneAll
+                                ? `<button type="button" data-action="step-lec" data-date="${meta.date}" data-course="${c.id}" data-delta="1" title="추가 수강 1강 기록" class="w-7 h-7 rounded-lg border border-borderSubtle bg-white hover:bg-slate-100 text-xs font-bold text-inkSecondary">+</button>`
+                                : ''
+                            }
                           </div>
                         </div>
                       `;
                     }
 
+                    const rangeLabel =
+                      lecNums.length === 1
+                        ? `${lecNums[0]}강`
+                        : `${lecNums[0]}~${lecNums[lecNums.length - 1]}강`;
+                    const rawTotalStr = formatMinutesKorean(alloc.slotRawMins);
+                    const scaledTotalStr = formatMinutesKorean(applySpeed(alloc.slotRawMins, speed));
+
+                    const chipsHtml = lecNums
+                      .map((lecNum, idx) => {
+                        const slotIdx = idx + 1;
+                        const isChecked = slotIdx <= currentCount;
+                        const rawM = getLectureRawMin(c, lecNum);
+                        const scaledM = Math.round(applySpeed(rawM, speed));
+                        const timeText = speed === 1.0 ? `${rawM}분` : `${rawM}분(${scaledM}분)`;
+
+                        return `
+                          <button
+                            type="button"
+                            data-action="click-lec-chip"
+                            data-date="${meta.date}"
+                            data-course="${c.id}"
+                            data-slot-index="${slotIdx}"
+                            title="${lecNum}강 · 원본 ${rawM}분 / ${speedTxt} ${scaledM}분"
+                            class="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] tabular-nums border transition-colors ${
+                              isChecked
+                                ? 'bg-sage text-white border-sage font-semibold'
+                                : 'bg-canvas hover:bg-slate-100 text-inkSecondary border-borderSubtle font-medium'
+                            }"
+                          >
+                            ${isChecked ? `<span class="text-[10px]">✓</span>` : ''}
+                            <span class="${isChecked ? 'text-white' : 'text-inkPrimary font-semibold'}">${lecNum}강</span>
+                            <span class="${isChecked ? 'text-white/90' : 'text-inkMuted'}">${timeText}</span>
+                          </button>
+                        `;
+                      })
+                      .join('');
+
                     return `
-                      <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl border transition-colors ${
+                      <div class="px-3 py-2.5 rounded-xl border transition-colors space-y-2 ${
                         reached
                           ? 'bg-sageLight/35 border-sageBorder'
                           : 'bg-white border-borderSubtle'
                       }">
-                        <div class="min-w-0">
-                          <div class="flex items-center gap-1.5">
-                            <span class="px-1.5 py-0.5 rounded text-[10px] font-bold border shrink-0 ${c.badgeBg}">${c.subject}</span>
-                            <span class="text-xs font-bold text-inkPrimary truncate">${c.name}</span>
+                        <div class="flex items-center justify-between gap-2">
+                          <div class="min-w-0">
+                            <div class="flex items-center gap-1.5 flex-wrap">
+                              <span class="px-1.5 py-0.5 rounded text-[10px] font-bold border shrink-0 ${c.badgeBg}">${c.subject}</span>
+                              <span class="text-xs font-bold text-inkPrimary truncate">${c.name}</span>
+                              <span class="text-[10px] font-bold text-slateAccent bg-slate-100 px-1.5 py-0.2 rounded tabular-nums">${rangeLabel}</span>
+                            </div>
+                            <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] tabular-nums">
+                              <span class="text-inkMuted">
+                                ${
+                                  speed === 1.0
+                                    ? `원본 ${rawTotalStr}`
+                                    : `원본 ${rawTotalStr} · ${speedTxt} ${scaledTotalStr}`
+                                }
+                              </span>
+                              ${
+                                !reached && targetCount > 0
+                                  ? `<button type="button" data-action="fill-course-target" data-date="${meta.date}" data-course="${c.id}" class="font-semibold text-indigo-600 hover:underline">
+                                      목표 ${targetCount}강 채우기
+                                    </button>`
+                                  : reached
+                                  ? `<span class="font-semibold text-sage">목표 달성</span>`
+                                  : ''
+                              }
+                            </div>
                           </div>
-                          <div class="mt-0.5 flex items-center gap-2 text-[11px] tabular-nums">
-                            <span class="text-inkMuted">1.4x 약 ${formatMinutesKorean(targetCount * c.avgMin1_4x)}</span>
-                            ${
-                              !reached
-                                ? `<button type="button" data-action="fill-course-target" data-date="${meta.date}" data-course="${c.id}" class="font-semibold text-indigo-600 hover:underline">
-                                    목표 ${targetCount}강 채우기
-                                  </button>`
-                                : `<span class="font-semibold text-sage">목표 달성</span>`
-                            }
+
+                          <div class="flex items-center gap-1.5 shrink-0">
+                            <button type="button" data-action="step-lec" data-date="${meta.date}" data-course="${c.id}" data-delta="-1" aria-label="${c.name} 1강 감소" class="w-8 h-8 rounded-lg border border-borderSubtle bg-canvas hover:bg-slate-100 active:bg-slate-200 font-bold text-sm text-inkPrimary select-none">−</button>
+                            <span class="w-12 text-center text-xs font-bold tabular-nums ${reached ? 'text-sage' : 'text-inkPrimary'}">
+                              ${currentCount}/${targetCount}강
+                            </span>
+                            <button type="button" data-action="step-lec" data-date="${meta.date}" data-course="${c.id}" data-delta="1" aria-label="${c.name} 1강 증가" class="w-8 h-8 rounded-lg border border-borderSubtle bg-canvas hover:bg-slate-100 active:bg-slate-200 font-bold text-sm text-inkPrimary select-none">+</button>
                           </div>
                         </div>
 
-                        <div class="flex items-center gap-1.5 shrink-0">
-                          <button type="button" data-action="step-lec" data-date="${meta.date}" data-course="${c.id}" data-delta="-1" aria-label="${c.name} 1강 감소" class="w-8 h-8 rounded-lg border border-borderSubtle bg-canvas hover:bg-slate-100 active:bg-slate-200 font-bold text-sm text-inkPrimary select-none">−</button>
-                          <span class="w-12 text-center text-xs font-bold tabular-nums ${reached ? 'text-sage' : 'text-inkPrimary'}">
-                            ${currentCount}/${targetCount}강
-                          </span>
-                          <button type="button" data-action="step-lec" data-date="${meta.date}" data-course="${c.id}" data-delta="1" aria-label="${c.name} 1강 증가" class="w-8 h-8 rounded-lg border border-borderSubtle bg-canvas hover:bg-slate-100 active:bg-slate-200 font-bold text-sm text-inkPrimary select-none">+</button>
+                        <!-- Per-Lecture Time Chips -->
+                        <div class="flex flex-wrap gap-1.5 pt-0.5">
+                          ${chipsHtml}
                         </div>
                       </div>
                     `;
@@ -1155,13 +1341,13 @@
       }
 
       function renderApp() {
-        renderDashboard();
+        const allocations = computeAllAllocations();
+        renderDashboard(allocations);
         syncTabsAndFilters();
         const feed = document.getElementById('cards-feed');
-        feed.innerHTML = state.activeTab === 'dec' ? renderDecCards() : renderJanCards();
+        feed.innerHTML = state.activeTab === 'dec' ? renderDecCards(allocations) : renderJanCards();
       }
 
-      // Add Topic -> Generate +1, +4, +7, +14, +30 Review Tasks
       function handleAddTopic(studyDate, subject, rawTitle) {
         const title = rawTitle.trim();
         if (!title) return;
@@ -1208,6 +1394,16 @@
         }
       }
 
+      // Playback Speed Buttons
+      document.querySelectorAll('.speed-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.speed = Number(btn.dataset.speed);
+          saveState();
+          renderApp();
+          showToast(`배속 기준이 ${formatSpeedLabel(state.speed)}로 변경되었습니다.`);
+        });
+      });
+
       // Event Delegation on Cards Feed
       const cardsFeed = document.getElementById('cards-feed');
 
@@ -1223,15 +1419,37 @@
           const delta = parseInt(actionEl.dataset.delta, 10);
           const dayObj = state.decDays[dateKey];
           if (!dayObj) return;
-          dayObj.lectures[courseId] = Math.max(0, (Number(dayObj.lectures[courseId]) || 0) + delta);
+
+          const currentVal = Number(dayObj.lectures[courseId]) || 0;
+          if (delta > 0) {
+            const base = state.baselines[courseId];
+            const loggedAll = getCourseLoggedInDec(courseId);
+            if (base.done + loggedAll >= base.total) {
+              showToast('해당 강좌는 이미 전체 강수를 모두 채웠습니다.');
+              return;
+            }
+          }
+          dayObj.lectures[courseId] = Math.max(0, currentVal + delta);
+          saveState();
+          renderApp();
+        } else if (action === 'click-lec-chip') {
+          const dateKey = actionEl.dataset.date;
+          const courseId = actionEl.dataset.course;
+          const slotIdx = parseInt(actionEl.dataset.slotIndex, 10);
+          const dayObj = state.decDays[dateKey];
+          if (!dayObj || isNaN(slotIdx)) return;
+
+          const currentVal = Number(dayObj.lectures[courseId]) || 0;
+          dayObj.lectures[courseId] = slotIdx === currentVal ? slotIdx - 1 : slotIdx;
           saveState();
           renderApp();
         } else if (action === 'fill-course-target') {
           const dateKey = actionEl.dataset.date;
           const courseId = actionEl.dataset.course;
-          const meta = DEC_DATES.find((m) => m.date === dateKey);
-          if (!meta || !state.decDays[dateKey]) return;
-          state.decDays[dateKey].lectures[courseId] = meta.targets[courseId] || 0;
+          const allocations = computeAllAllocations();
+          const alloc = allocations[dateKey] && allocations[dateKey][courseId];
+          if (!alloc || !state.decDays[dateKey]) return;
+          state.decDays[dateKey].lectures[courseId] = alloc.effectiveTarget;
           saveState();
           renderApp();
         } else if (action === 'complete-entire-day') {
@@ -1240,8 +1458,9 @@
           const dayObj = state.decDays[dateKey];
           if (!meta || !dayObj) return;
 
+          const allocations = computeAllAllocations();
           COURSE_DEFS.forEach((c) => {
-            const t = meta.targets[c.id] || 0;
+            const t = allocations[dateKey][c.id].effectiveTarget;
             dayObj.lectures[c.id] = Math.max(Number(dayObj.lectures[c.id]) || 0, t);
           });
           meta.routines.forEach((r) => {
@@ -1310,7 +1529,7 @@
           state.baselines[courseId].done = Math.max(0, val);
         }
         saveState();
-        renderDashboard();
+        renderApp();
       });
 
       // Main Tabs
