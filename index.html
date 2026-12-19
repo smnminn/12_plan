@@ -80,7 +80,7 @@
             2027 세무직 플래너 · 12월 완강 &amp; 자동 복습
           </h1>
           <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold bg-slate-100 text-slateAccent border border-slate-200">
-            12.14(월) – 12.31(목)
+            12.20(일) – 12.31(목) · 12일 재정비
           </span>
         </div>
 
@@ -132,18 +132,18 @@
         <!-- Overall Lecture Completion -->
         <div class="bg-canvas border border-borderSubtle rounded-xl p-3.5 flex flex-col justify-between">
           <div class="flex items-center justify-between">
-            <span class="text-[11px] font-semibold text-inkSecondary">전체 인강 완강률</span>
-            <span id="overall-lec-pct" class="text-xs font-bold text-indigo-700 tabular-nums">33%</span>
+            <span class="text-[11px] font-semibold text-inkSecondary">5과목 전체 완강률</span>
+            <span id="overall-lec-pct" class="text-xs font-bold text-indigo-700 tabular-nums">44%</span>
           </div>
           <div class="mt-1">
             <div class="flex items-baseline gap-1 tabular-nums">
-              <span id="overall-lec-done" class="text-lg font-bold text-inkPrimary">73</span>
+              <span id="overall-lec-done" class="text-lg font-bold text-inkPrimary">98</span>
               <span class="text-xs text-inkMuted">/ <span id="overall-lec-total">222</span>강</span>
             </div>
-            <div id="overall-lec-rem" class="text-[11px] text-inkMuted tabular-nums">잔여 149강 · 계산중</div>
+            <div id="overall-lec-rem" class="text-[11px] text-inkMuted tabular-nums">잔여 124강 · 계산중</div>
           </div>
           <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden mt-2">
-            <div id="overall-lec-bar" class="h-full bg-indigo-600 rounded-full transition-all duration-200" style="width: 33%"></div>
+            <div id="overall-lec-bar" class="h-full bg-indigo-600 rounded-full transition-all duration-200" style="width: 44%"></div>
           </div>
         </div>
 
@@ -160,10 +160,10 @@
                 <span class="text-xs text-inkMuted">/ <span id="review-total-num">0</span>건 복습</span>
               </div>
               <div class="text-xs font-semibold text-sage">
-                완주 <span id="completed-days-num">0</span>/18일
+                완주 <span id="completed-days-num">0</span>/12일
               </div>
             </div>
-            <div id="dec-logged-summary" class="text-[11px] text-inkMuted tabular-nums">12월 신규 수강 0 / 149강</div>
+            <div id="dec-logged-summary" class="text-[11px] text-inkMuted tabular-nums">12월 잔여 수강 0 / 124강</div>
           </div>
           <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden mt-2">
             <div id="review-progress-bar" class="h-full bg-sage rounded-full transition-all duration-200" style="width: 0%"></div>
@@ -195,7 +195,7 @@
         <!-- Main Tabs -->
         <div class="inline-flex p-1 bg-canvas border border-borderSubtle rounded-xl self-start" role="tablist">
           <button type="button" data-tab="dec" class="main-tab-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-white transition-colors">
-            12월 완강 &amp; 복습 (12/14 ~ 12/31)
+            12월 재정비 완강 (12/20 ~ 12/31)
           </button>
           <button type="button" data-tab="jan" class="main-tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold text-inkSecondary hover:text-inkPrimary transition-colors flex items-center gap-1.5">
             <span>1월 누적 복습 (1/1 ~ 1/31)</span>
@@ -206,14 +206,16 @@
         <!-- Filter Pills -->
         <div class="flex flex-wrap items-center gap-1.5">
           <button type="button" data-filter="all" class="filter-pill px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-slate-800 text-white">전체</button>
-          <button type="button" data-filter="w1" class="filter-pill px-2.5 py-1.5 rounded-lg text-[11px] font-medium bg-canvas text-inkSecondary border border-borderSubtle hover:bg-slate-100">1주차 (12/14~20)</button>
-          <button type="button" data-filter="w2" class="filter-pill px-2.5 py-1.5 rounded-lg text-[11px] font-medium bg-canvas text-inkSecondary border border-borderSubtle hover:bg-slate-100">2주차 (12/21~27)</button>
-          <button type="button" data-filter="w3" class="filter-pill px-2.5 py-1.5 rounded-lg text-[11px] font-medium bg-canvas text-inkSecondary border border-borderSubtle hover:bg-slate-100">3주차 (12/28~31)</button>
+          <button type="button" data-filter="w1" class="filter-pill px-2.5 py-1.5 rounded-lg text-[11px] font-medium bg-canvas text-inkSecondary border border-borderSubtle hover:bg-slate-100">전반부 (12/20~25)</button>
+          <button type="button" data-filter="w2" class="filter-pill px-2.5 py-1.5 rounded-lg text-[11px] font-medium bg-canvas text-inkSecondary border border-borderSubtle hover:bg-slate-100">후반부 (12/26~31)</button>
           <button type="button" data-filter="incomplete" class="filter-pill px-2.5 py-1.5 rounded-lg text-[11px] font-medium bg-canvas text-inkSecondary border border-borderSubtle hover:bg-slate-100">미완료만</button>
           <button type="button" data-filter="hasReviews" class="filter-pill px-2.5 py-1.5 rounded-lg text-[11px] font-medium bg-canvas text-inkSecondary border border-borderSubtle hover:bg-slate-100">복습 있는 날</button>
         </div>
       </div>
     </header>
+
+    <!-- 7h Cap Overflow Alert Banner -->
+    <div id="overflow-banner" class="hidden bg-amber-50 border border-amber-300 rounded-2xl p-3.5 text-xs text-amber-900 flex flex-wrap items-center justify-between gap-2"></div>
 
     <!-- Daily Cards Container -->
     <main id="cards-feed" class="space-y-4" aria-live="polite">
@@ -222,7 +224,7 @@
 
     <!-- Footer -->
     <footer class="text-center text-[11px] text-inkMuted py-4">
-      기출플러스·세파리·세단기 전 강좌 공단기 공식 소제목·실제 분 반영 · 밀린 인강 자동 이월 · 심슨보카(48 Day) &amp; 국어 논리(75제) 회독 · +1·+4·+7·+14·+30일 자동 복습
+      12/20~12/31 12일 재정비 · 밀린 인강 자동 재분배 (일일 7시간 한도) · 5과목 전체 완강 · 심슨보카 &amp; 국어 논리 회독 · +1·+4·+7·+14·+30일 자동 복습
     </footer>
   </div>
 
@@ -232,7 +234,7 @@
       <div>
         <h3 id="reset-modal-title" class="text-base font-bold text-inkPrimary">모든 기록을 초기화할까요?</h3>
         <p class="text-xs text-inkSecondary mt-1.5 leading-relaxed">
-          체크 내역, 이월 상태, 보카·논리 기록, 등록한 복습 단원이 모두 삭제되고 초기 기준 진도(73/222강 · 보카 3회독 4 Day · 논리 1회독 0문제)로 복원됩니다.
+          체크 내역, 이월 상태, 보카·논리 기록, 등록한 복습 단원이 모두 삭제되고 12/20 재정비 기준 진도(5과목 98/222강 · 보카 3회독 12 Day · 논리 1회독 20문제)로 복원됩니다.
         </p>
       </div>
       <div class="flex items-center justify-end gap-2">
@@ -244,8 +246,8 @@
 
   <script>
     (function () {
-      const STORAGE_KEY = 'tax_exam_tracker_2026_v4';
-      const LEGACY_STORAGE_KEYS = ['tax_exam_tracker_2026_v3'];
+      const STORAGE_KEY = 'tax_exam_tracker_2026_v5_reboot_5c';
+      const PREV_REVIEW_KEYS = ['tax_exam_tracker_2026_v5_reboot', 'tax_exam_tracker_2026_v4', 'tax_exam_tracker_2026_v3'];
       const REVIEW_INTERVALS = [1, 4, 7, 14, 30];
 
       // Safe integer helper (prevents any NaN from legacy or malformed inputs)
@@ -262,7 +264,7 @@
           id: 'acc_gichul',
           subject: '회계',
           name: '오정화 기출플러스',
-          defaultDone: 38,
+          defaultDone: 47,
           defaultTotal: 92,
           lectureMins: [
             65, 60, 58, 62, 55, 64, 59, 61, 57, 63,
@@ -378,7 +380,7 @@
           id: 'tax_separi',
           subject: '세법',
           name: '이진욱 세파리',
-          defaultDone: 6,
+          defaultDone: 16,
           defaultTotal: 54,
           lectureMins: [
             67, 54, 72, 72, 76, 49, 65, 58, 49, 75,
@@ -497,7 +499,7 @@
           id: 'eng_grammar',
           subject: '영어',
           name: '심우철 문법 300제',
-          defaultDone: 19,
+          defaultDone: 21,
           defaultTotal: 31,
           lectureMins: [
             53, 56, 56, 45, 63, 43, 36, 51, 49, 31,
@@ -514,7 +516,7 @@
           id: 'eng_reading',
           subject: '영어',
           name: '심우철 심슨 독해',
-          defaultDone: 8,
+          defaultDone: 12,
           defaultTotal: 19,
           lectureMins: [
             62, 58, 65, 61, 64, 59, 111, 68, 63, 59,
@@ -602,41 +604,41 @@
         return `${h}시간 ${m}분`;
       }
 
-      // Build Dec 14..31 schedule (18 days)
-      // Sums:
-      // acc_gichul: 18 * 3 = 54 (39~92강)
-      // tax_separi: 16 * 3 = 48 (7~54강, 0 on Sun Dec 20 & Dec 27)
-      // tax_sedangi: 12 * 1 (Dec 14..25) + 6 * 2 (Dec 26..31) = 24 (3~26강)
-      // eng_grammar: 12 * 1 = 12 (20~31강, Dec 14..25)
-      // eng_reading: 11 * 1 = 11 (9~19강, Dec 14..24)
-      // Grand Total Remaining: 54 + 48 + 24 + 12 + 11 = 149 lectures!
+      // Build Dec 20..31 12-day reboot schedule (5 courses, 124 remaining lectures, max 6h44m/day at 1.4x)
+      // acc_gichul (48~92강, 45강): 12/20~25 3강, 12/26~28 4강, 12/29~31 5강
+      // tax_separi (17~54강, 38강): 12/20~29 3강, 12/30~31 4강
+      // tax_sedangi (3~26강, 24강): 12/20~22 1강, 23~24 2강, 25 1강, 26 2강, 27~30 3강, 31 2강
+      // eng_grammar (22~31강, 10강): 12/20~29 1강
+      // eng_reading (13~19강, 7강): 12/20~26 1강
       const DEC_DATES = [];
-      for (let d = 14; d <= 31; d++) {
+      for (let d = 20; d <= 31; d++) {
         const dateStr = `2026-12-${String(d).padStart(2, '0')}`;
         const dow = getDowKorean(dateStr);
         const isSunday = dow === '일';
-        const week = d <= 20 ? 'w1' : d <= 27 ? 'w2' : 'w3';
+        const week = d <= 25 ? 'w1' : 'w2';
 
         const targets = {
-          acc_gichul: 3,
-          tax_separi: isSunday ? 0 : 3,
-          tax_sedangi: d <= 25 ? 1 : 2,
-          eng_grammar: d <= 25 ? 1 : 0,
-          eng_reading: d <= 24 ? 1 : 0
+          acc_gichul: d <= 25 ? 3 : d <= 28 ? 4 : 5,
+          tax_separi: d <= 29 ? 3 : 4,
+          tax_sedangi: ({20:1,21:1,22:1,23:2,24:2,25:1,26:2,27:3,28:3,29:3,30:3,31:2})[d] || 0,
+          eng_grammar: d <= 29 ? 1 : 0,
+          eng_reading: d <= 26 ? 1 : 0
         };
 
         let engRoutineLabel = '영어 루틴 · 구문300제 1 Day + 당일 문법·독해 복습';
-        if (d === 25) {
-          engRoutineLabel = '영어 루틴 · 구문300제 1 Day + 심슨독해 완강 → 독해300제 전환';
-        } else if (d >= 26) {
-          engRoutineLabel = '영어 루틴 · 구문300제 1 Day + 문법300제 2회독 + 독해300제 풀이';
+        if (d === 26) {
+          engRoutineLabel = '영어 루틴 · 구문300제 1 Day + 심슨독해 완강 → 내일부터 독해300제';
+        } else if (d >= 27 && d <= 29) {
+          engRoutineLabel = '영어 루틴 · 구문300제 1 Day + 문법300제 1강 + 독해300제 풀이';
+        } else if (d >= 30) {
+          engRoutineLabel = '영어 루틴 · 구문300제 1 Day + 문법·독해300제 자율 회독 (인강 완강)';
         }
 
         const routines = [
           { key: 'kor', tag: '국어', label: '국어 루틴 · 1일1독 / 매일국어 (논리 별도 체크 · 50분 상한)' },
           { key: 'engSelf', tag: '영어', label: engRoutineLabel },
           { key: 'accSelf', tag: '회계 순공', label: '회계 문제풀이 · 당일 기출플러스 유형 해설 가리고 재풀이' },
-          { key: 'taxSelf', tag: '세법 순공', label: '세법 문제풀이 · 당일 세파리 진도분 세단기 기출 선풀이' },
+          { key: 'taxSelf', tag: '세법 순공', label: '세법 문제풀이 · 당일 세파리 진도분 세단기 문제 먼저 풀고 약점만 발췌' },
           { key: 'nightRecall', tag: '밤 인출', label: '밤 누적 백지 인출 · 오늘 배정된 +1·4·7·14·30일 복습 인출' }
         ];
 
@@ -683,6 +685,7 @@
 
         const decDays = {};
         const carryOvers = {};
+        const lockedDays = {};
         DEC_DATES.forEach((meta) => {
           decDays[meta.date] = {
             lectures: createEmptyCourseMap(),
@@ -695,6 +698,7 @@
             }
           };
           carryOvers[meta.date] = createEmptyCourseMap();
+          lockedDays[meta.date] = false;
         });
 
         const vocaDays = {};
@@ -707,12 +711,13 @@
         return {
           speed: 1.4,
           baselines,
-          vocaBase: { round: 3, done: 4, total: 48, dailyTarget: 2 },
-          logicBase: { round: 1, done: 0, total: 75, dailyMin: 5 },
+          vocaBase: { round: 3, done: 12, total: 48, dailyTarget: 2 },
+          logicBase: { round: 1, done: 20, total: 75, dailyMin: 5 },
           activeTab: 'dec',
           filter: 'all',
           decDays,
           carryOvers,
+          lockedDays,
           vocaDays,
           logicDays,
           topics: [],
@@ -760,6 +765,7 @@
 
         const decDays = {};
         const carryOvers = {};
+        const lockedDays = {};
         DEC_DATES.forEach((meta) => {
           const savedDay = (parsed.decDays && parsed.decDays[meta.date]) || {};
           const lecs = createEmptyCourseMap();
@@ -783,6 +789,7 @@
             co[c.id] = safeInt(savedCarry[c.id], 0, 0, 100);
           });
           carryOvers[meta.date] = co;
+          lockedDays[meta.date] = Boolean(parsed.lockedDays && parsed.lockedDays[meta.date]);
         });
 
         const vocaDays = {};
@@ -804,6 +811,7 @@
           filter: ['all', 'w1', 'w2', 'w3', 'incomplete', 'hasReviews'].includes(parsed.filter) ? parsed.filter : 'all',
           decDays,
           carryOvers,
+          lockedDays,
           vocaDays,
           logicDays,
           topics: Array.isArray(parsed.topics) ? parsed.topics : [],
@@ -813,22 +821,28 @@
 
       function loadState() {
         try {
-          let raw = localStorage.getItem(STORAGE_KEY);
-          if (!raw) {
-            // Migrate cleanly from legacy key if present (preserving user checks without NaN)
-            for (const legacyKey of LEGACY_STORAGE_KEYS) {
-              const legacyRaw = localStorage.getItem(legacyKey);
-              if (legacyRaw) {
-                raw = legacyRaw;
-                break;
-              }
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            return sanitizeState(parsed);
+          }
+          // Fresh 12/20 reboot state (wipes old carry-over bombs), preserving only existing spaced-repetition topics/reviews
+          const fresh = createDefaultState();
+          for (const prevKey of PREV_REVIEW_KEYS) {
+            const prevRaw = localStorage.getItem(prevKey);
+            if (prevRaw) {
+              try {
+                const prev = JSON.parse(prevRaw);
+                if (prev && Array.isArray(prev.topics)) fresh.topics = prev.topics;
+                if (prev && Array.isArray(prev.reviews)) fresh.reviews = prev.reviews;
+                const allowedSpeeds = [1.0, 1.2, 1.4, 1.6];
+                if (prev && allowedSpeeds.includes(Number(prev.speed))) fresh.speed = Number(prev.speed);
+              } catch (_) {}
+              break;
             }
           }
-          if (!raw) return createDefaultState();
-          const parsed = JSON.parse(raw);
-          const clean = sanitizeState(parsed);
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(clean));
-          return clean;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(fresh));
+          return fresh;
         } catch (err) {
           console.error('Failed to load state:', err);
           return createDefaultState();
@@ -906,56 +920,223 @@
         };
       }
 
-      // Compute lecture allocations across Dec 14..31 with carry-over support
+      const DAILY_CAP_MINS = 420; // 하루 인강 상한 7시간 (현재 배속 기준)
+
+      // Compute lecture allocations across Dec 20..31 with future-only 7-hour daily cap auto-redistribution
       function computeAllAllocations() {
         const allocations = {};
         DEC_DATES.forEach((meta) => {
           allocations[meta.date] = {};
         });
 
-        COURSE_DEFS.forEach((c) => {
+        const hasAnyLocked = DEC_DATES.some((m) => Boolean(state.lockedDays && state.lockedDays[m.date]));
+        const speed = state.speed || 1.4;
+        const capRawMins = DAILY_CAP_MINS * speed;
+        const sumRawForCourse = (c, arr) => arr.reduce((acc, n) => acc + getLectureRawMin(c, n), 0);
+
+        // 1) Optional courses (none by default; kept for safety)
+        COURSE_DEFS.filter((c) => c.isOptional).forEach((c) => {
           const base = state.baselines[c.id];
           let cursor = base.done + 1;
-          let carryIn = 0;
-
-          DEC_DATES.forEach((meta, idx) => {
-            const isLastDay = idx === DEC_DATES.length - 1;
-            const baseTarget = meta.targets[c.id] || 0;
-            const rawPlanned = baseTarget + carryIn;
-            const carryOutReq = isLastDay ? 0 : safeInt(state.carryOvers[meta.date][c.id], 0, 0, rawPlanned);
-            const plannedAfterCarry = Math.max(0, rawPlanned - carryOutReq);
-
+          DEC_DATES.forEach((meta) => {
             const logged = safeInt(state.decDays[meta.date].lectures[c.id], 0, 0, 100);
-            const remainingInCourse = Math.max(0, base.total - cursor + 1);
-            const desiredSlots = Math.max(plannedAfterCarry, logged);
-            const slotCount = Math.min(desiredSlots, remainingInCourse);
-
+            const rem = Math.max(0, base.total - cursor + 1);
+            const slotCount = Math.min(logged, rem);
             const lecNums = [];
-            for (let i = 0; i < slotCount; i++) {
-              lecNums.push(cursor + i);
-            }
-
-            const effectiveTarget = Math.min(plannedAfterCarry, lecNums.length);
-            const effectiveLogged = Math.min(logged, lecNums.length);
-            const carriedInCount = Math.min(carryIn, lecNums.length);
-            const sumRaw = (arr) => arr.reduce((acc, n) => acc + getLectureRawMin(c, n), 0);
-
+            for (let i = 0; i < slotCount; i++) lecNums.push(cursor + i);
             allocations[meta.date][c.id] = {
               lecNums,
-              effectiveTarget,
+              effectiveTarget: 0,
               loggedCount: logged,
-              effectiveLogged,
-              carriedInCount,
-              carriedOutCount: carryOutReq,
-              slotRawMins: sumRaw(lecNums),
-              doneRawMins: sumRaw(lecNums.slice(0, effectiveLogged)),
-              remainingRawMins: sumRaw(lecNums.slice(effectiveLogged))
+              effectiveLogged: lecNums.length,
+              carriedInCount: 0,
+              carriedOutCount: 0,
+              slotRawMins: sumRawForCourse(c, lecNums),
+              doneRawMins: sumRawForCourse(c, lecNums),
+              remainingRawMins: 0
             };
-
             cursor += slotCount;
-            carryIn = carryOutReq;
           });
         });
+
+        const mandatoryCourses = COURSE_DEFS.filter((c) => !c.isOptional);
+
+        // 2) If no day is locked yet, keep the exact default 12-day plan as-is
+        if (!hasAnyLocked) {
+          mandatoryCourses.forEach((c) => {
+            const base = state.baselines[c.id];
+            let cursor = base.done + 1;
+            DEC_DATES.forEach((meta) => {
+              const planned = meta.targets[c.id] || 0;
+              const logged = safeInt(state.decDays[meta.date].lectures[c.id], 0, 0, 100);
+              const rem = Math.max(0, base.total - cursor + 1);
+              const slotCount = Math.min(Math.max(planned, logged), rem);
+              const lecNums = [];
+              for (let i = 0; i < slotCount; i++) lecNums.push(cursor + i);
+              const effectiveTarget = Math.min(planned, lecNums.length);
+              const effectiveLogged = Math.min(logged, lecNums.length);
+              allocations[meta.date][c.id] = {
+                lecNums,
+                effectiveTarget,
+                loggedCount: logged,
+                effectiveLogged,
+                carriedInCount: 0,
+                carriedOutCount: 0,
+                slotRawMins: sumRawForCourse(c, lecNums),
+                doneRawMins: sumRawForCourse(c, lecNums.slice(0, effectiveLogged)),
+                remainingRawMins: sumRawForCourse(c, lecNums.slice(effectiveLogged))
+              };
+              cursor += slotCount;
+            });
+          });
+          allocations._overflow = { count: 0, rawMins: 0 };
+          return allocations;
+        }
+
+        // 3) Auto-redistribution mode:
+        //    - locked: explicitly closed via '오늘 마감 · 남은 날 자동분배' -> freeze at actual logged count
+        //    - frozen_keep: past date (< today) or already met baseline target -> never pushed backwards into!
+        //    - open: remaining unlocked future/today dates -> share remaining lectures evenly under 7h/day cap
+        const todayStr = formatLocalDate(new Date());
+        const dayModes = {};
+        DEC_DATES.forEach((meta) => {
+          if (state.lockedDays && state.lockedDays[meta.date]) {
+            dayModes[meta.date] = 'locked';
+          } else {
+            const allBaseMet = mandatoryCourses.every(
+              (c) => safeInt(state.decDays[meta.date].lectures[c.id], 0, 0, 100) >= (meta.targets[c.id] || 0)
+            );
+            dayModes[meta.date] = (meta.date < todayStr || allBaseMet) ? 'frozen_keep' : 'open';
+          }
+        });
+
+        const openIndices = [];
+        DEC_DATES.forEach((meta, idx) => {
+          if (dayModes[meta.date] === 'open') openIndices.push(idx);
+        });
+
+        const cursors = {};
+        const totals = {};
+        mandatoryCourses.forEach((c) => {
+          cursors[c.id] = state.baselines[c.id].done + 1;
+          totals[c.id] = state.baselines[c.id].total;
+        });
+
+        DEC_DATES.forEach((meta, idx) => {
+          const mode = dayModes[meta.date];
+
+          if (mode === 'locked' || mode === 'frozen_keep') {
+            mandatoryCourses.forEach((c) => {
+              const logged = safeInt(state.decDays[meta.date].lectures[c.id], 0, 0, 100);
+              const keepCount = mode === 'locked' ? logged : Math.max(meta.targets[c.id] || 0, logged);
+              const rem = Math.max(0, totals[c.id] - cursors[c.id] + 1);
+              const slotCount = Math.min(keepCount, rem);
+              const lecNums = [];
+              for (let i = 0; i < slotCount; i++) lecNums.push(cursors[c.id] + i);
+              const effectiveLogged = Math.min(logged, lecNums.length);
+              allocations[meta.date][c.id] = {
+                lecNums,
+                effectiveTarget: lecNums.length,
+                loggedCount: logged,
+                effectiveLogged,
+                carriedInCount: 0,
+                carriedOutCount: 0,
+                slotRawMins: sumRawForCourse(c, lecNums),
+                doneRawMins: sumRawForCourse(c, lecNums.slice(0, effectiveLogged)),
+                remainingRawMins: sumRawForCourse(c, lecNums.slice(effectiveLogged))
+              };
+              cursors[c.id] += slotCount;
+            });
+            return;
+          }
+
+          // Open day: evenly share remaining unreserved lectures across remaining open days under 7h cap
+          const remOpenDays = openIndices.filter((oIdx) => oIdx >= idx).length || 1;
+          const futureReserved = {};
+          mandatoryCourses.forEach((c) => {
+            let res = 0;
+            for (let fIdx = idx + 1; fIdx < DEC_DATES.length; fIdx++) {
+              const fMeta = DEC_DATES[fIdx];
+              if (dayModes[fMeta.date] === 'frozen_keep') {
+                const fLogged = safeInt(state.decDays[fMeta.date].lectures[c.id], 0, 0, 100);
+                res += Math.max(fMeta.targets[c.id] || 0, fLogged);
+              }
+            }
+            futureReserved[c.id] = res;
+          });
+
+          const dayAssigned = {};
+          let dayRawMins = 0;
+
+          // Keep any lectures already logged on this day
+          mandatoryCourses.forEach((c) => {
+            dayAssigned[c.id] = [];
+            const logged = safeInt(state.decDays[meta.date].lectures[c.id], 0, 0, 100);
+            const rem = Math.max(0, totals[c.id] - cursors[c.id] + 1);
+            const take = Math.min(logged, rem);
+            for (let i = 0; i < take; i++) {
+              const n = cursors[c.id]++;
+              dayAssigned[c.id].push(n);
+              dayRawMins += getLectureRawMin(c, n);
+            }
+          });
+
+          // Even target per course across remaining open days
+          const desiredTotalToday = {};
+          mandatoryCourses.forEach((c) => {
+            const remUnreserved = Math.max(0, totals[c.id] - cursors[c.id] + 1 - futureReserved[c.id]);
+            desiredTotalToday[c.id] = Math.ceil((remUnreserved + dayAssigned[c.id].length) / remOpenDays);
+          });
+
+          // Round-robin fill up to desiredTotalToday while strictly respecting 7h (capRawMins) limit
+          let added = true;
+          while (added) {
+            added = false;
+            for (const c of mandatoryCourses) {
+              if (cursors[c.id] > totals[c.id]) continue;
+              if (dayAssigned[c.id].length >= desiredTotalToday[c.id]) continue;
+              const nextNum = cursors[c.id];
+              const nextRaw = getLectureRawMin(c, nextNum);
+              if (dayRawMins + nextRaw <= capRawMins) {
+                dayAssigned[c.id].push(nextNum);
+                cursors[c.id]++;
+                dayRawMins += nextRaw;
+                added = true;
+              }
+            }
+          }
+
+          mandatoryCourses.forEach((c) => {
+            const lecNums = dayAssigned[c.id];
+            const logged = safeInt(state.decDays[meta.date].lectures[c.id], 0, 0, 100);
+            const effectiveLogged = Math.min(logged, lecNums.length);
+            const basePlan = meta.targets[c.id] || 0;
+            const extraFromRedist = Math.max(0, lecNums.length - basePlan);
+            allocations[meta.date][c.id] = {
+              lecNums,
+              effectiveTarget: lecNums.length,
+              loggedCount: logged,
+              effectiveLogged,
+              carriedInCount: extraFromRedist,
+              carriedOutCount: 0,
+              slotRawMins: sumRawForCourse(c, lecNums),
+              doneRawMins: sumRawForCourse(c, lecNums.slice(0, effectiveLogged)),
+              remainingRawMins: sumRawForCourse(c, lecNums.slice(effectiveLogged))
+            };
+          });
+        });
+
+        // Calculate any overflow that couldn't fit under 7h/day by 12/31
+        let overflowCount = 0;
+        let overflowRawMins = 0;
+        mandatoryCourses.forEach((c) => {
+          while (cursors[c.id] <= totals[c.id]) {
+            overflowCount++;
+            overflowRawMins += getLectureRawMin(c, cursors[c.id]);
+            cursors[c.id]++;
+          }
+        });
+        allocations._overflow = { count: overflowCount, rawMins: overflowRawMins };
 
         return allocations;
       }
@@ -1116,18 +1297,25 @@
           }
           const remScaledMins = applySpeed(remRawMins, speed);
 
-          totalCompletedAll += currentDone;
-          totalCatalogAll += base.total;
-          totalRemainingRawMins += remRawMins;
-          decLoggedTotal += decLogged;
-          decTargetTotal += Math.max(0, base.total - base.done);
+          if (!c.isOptional) {
+            totalCompletedAll += currentDone;
+            totalCatalogAll += base.total;
+            totalRemainingRawMins += remRawMins;
+            decLoggedTotal += decLogged;
+            decTargetTotal += Math.max(0, base.total - base.done);
+          }
 
           return `
-            <div class="space-y-1">
+            <div class="space-y-1 ${c.isOptional ? 'opacity-85' : ''}">
               <div class="flex items-center justify-between gap-2 text-xs">
                 <div class="flex items-center gap-2 min-w-0">
                   <span class="px-1.5 py-0.5 rounded text-[10px] font-bold border shrink-0 ${c.badgeBg}">${c.subject}</span>
                   <span class="font-bold text-inkPrimary truncate">${c.name}</span>
+                  ${
+                    c.isOptional
+                      ? `<span class="text-[10px] font-semibold text-slate-600 bg-slate-100 border border-slate-200 px-1.5 py-0.2 rounded shrink-0">발췌 수강</span>`
+                      : ''
+                  }
                   ${
                     decLogged > 0
                       ? `<span class="text-[10px] font-semibold text-sage bg-sageLight border border-sageBorder px-1.5 py-0.2 rounded tabular-nums shrink-0">+${decLogged}강</span>`
@@ -1138,7 +1326,11 @@
                   <strong class="text-inkPrimary">${currentDone}/${base.total}강</strong>
                   <span class="text-inkMuted">(${pct}%)</span>
                   <span class="text-slate-300 mx-1">·</span>
-                  <span class="text-inkMuted">${remaining === 0 ? '완강 완료' : `잔여 ${formatMinutesKorean(remScaledMins)}`}</span>
+                  <span class="text-inkMuted">${
+                    c.isOptional
+                      ? (remaining === 0 ? '완강 완료' : '필요한 문제만 선택')
+                      : (remaining === 0 ? '완강 완료' : `잔여 ${formatMinutesKorean(remScaledMins)}`)
+                  }</span>
                 </div>
               </div>
               <div class="w-full h-1.5 bg-slate-200/80 rounded-full overflow-hidden">
@@ -1233,7 +1425,7 @@
             ? `전 강좌 ${totalCatalogAll}강 100% 완강 달성!`
             : `잔여 ${totalRemLectures}강 · ${speedTxt} ${formatMinutesKorean(totalRemScaled)}`;
         document.getElementById('overall-lec-bar').style.width = `${overallPct}%`;
-        document.getElementById('dec-logged-summary').textContent = `12월 신규 수강 ${decLoggedTotal} / ${decTargetTotal}강`;
+        document.getElementById('dec-logged-summary').textContent = `12월 잔여 수강 ${decLoggedTotal} / ${decTargetTotal}강 (5과목 전체)`;
 
         // Review & Completed Days Stats
         const validReviews = state.reviews.filter((r) => VALID_DATE_SET.has(r.dueDate));
@@ -1246,6 +1438,22 @@
         document.getElementById('review-total-num').textContent = String(validReviews.length);
         document.getElementById('review-progress-bar').style.width = `${revPct}%`;
         document.getElementById('completed-days-num').textContent = String(completedDays);
+
+        // 7-hour daily cap overflow banner
+        const overflowEl = document.getElementById('overflow-banner');
+        const ov = allocations._overflow || { count: 0, rawMins: 0 };
+        if (ov.count > 0) {
+          const ovScaled = applySpeed(ov.rawMins, speed);
+          overflowEl.innerHTML = `
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded-md font-bold bg-amber-500 text-white shrink-0">7시간 한도 초과</span>
+              <span>12/31까지 하루 7시간(${speedTxt}) 한도로 배정하고 남은 <strong>${ov.count}강 (${formatMinutesKorean(ovScaled)})</strong>이 있습니다. 배속을 올리거나 1월 초로 연장해 주세요.</span>
+            </div>
+          `;
+          overflowEl.classList.remove('hidden');
+        } else {
+          overflowEl.classList.add('hidden');
+        }
 
         // Jan review badge
         const janReviews = state.reviews.filter((r) => r.dueDate.startsWith('2027-01-'));
@@ -1529,7 +1737,7 @@
           return `
             <div class="bg-surface border border-borderSubtle rounded-2xl p-8 text-center">
               <p class="text-sm font-bold text-inkPrimary">해당 필터 조건에 맞는 날짜가 없습니다.</p>
-              <p class="text-xs text-inkMuted mt-1">상단의 '전체' 필터를 눌러 모든 18일 일정을 확인하세요.</p>
+              <p class="text-xs text-inkMuted mt-1">상단의 '전체' 필터를 눌러 모든 12일 일정을 확인하세요.</p>
             </div>
           `;
         }
@@ -1593,7 +1801,7 @@
                     ${
                       meta.isSunday
                         ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200">
-                            주간 정산일 (세파리 휴강 · 밀린 강의·오답 보충)
+                            일요일 (주간 오답·누적 복습 점검)
                           </span>`
                         : ''
                     }
@@ -1608,23 +1816,21 @@
 
                     ${
                       meta.isFinalDec
-                        ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-indigo-600 text-white">5과목 완강 마감일</span>`
+                        ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-indigo-600 text-white">5과목 222강 100% 완강일</span>`
                         : ''
                     }
                   </div>
 
                   <div class="flex flex-wrap items-center gap-1.5">
                     ${
-                      hasCarriedOut
-                        ? `<button type="button" data-action="undo-carry-over" data-date="${meta.date}" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition-colors">
-                            이월 취소
+                      state.lockedDays && state.lockedDays[meta.date]
+                        ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-100 text-amber-900 border border-amber-300">남은 날 자동분배됨</span>
+                          <button type="button" data-action="unlock-day" data-date="${meta.date}" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition-colors">
+                            자동분배 취소
                           </button>`
-                        : ''
-                    }
-                    ${
-                      !meta.isFinalDec && hasUnwatchedLectures
-                        ? `<button type="button" data-action="carry-over-day" data-date="${meta.date}" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-200 transition-colors">
-                            미수강 다음날 이월
+                        : !meta.isFinalDec && hasUnwatchedLectures
+                        ? `<button type="button" data-action="lock-and-redistribute" data-date="${meta.date}" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-200 transition-colors">
+                            오늘 마감 · 남은 날 자동분배 (7h 한도)
                           </button>`
                         : ''
                     }
@@ -1716,7 +1922,7 @@
                             ${isChecked ? `<span class="text-[10px] shrink-0">✓</span>` : ''}
                             ${
                               isCarried && !isChecked
-                                ? `<span class="px-1 py-0.2 rounded text-[9px] font-bold bg-amber-500 text-white shrink-0">이월</span>`
+                                ? `<span class="px-1 py-0.2 rounded text-[9px] font-bold bg-amber-500 text-white shrink-0">재분배</span>`
                                 : ''
                             }
                             <span class="${isChecked ? 'text-white' : 'text-inkPrimary font-semibold'} shrink-0">${lecNum}강</span>
@@ -2137,34 +2343,20 @@
           state.decDays[dateKey].lectures[courseId] = alloc.effectiveTarget;
           saveState();
           renderApp();
-        } else if (action === 'carry-over-day') {
+        } else if (action === 'lock-and-redistribute') {
           const dateKey = actionEl.dataset.date;
-          const allocations = computeAllAllocations();
-          const dayAlloc = allocations[dateKey];
-          if (!dayAlloc || !state.carryOvers[dateKey]) return;
-
-          let totalMoved = 0;
-          COURSE_DEFS.forEach((c) => {
-            const a = dayAlloc[c.id];
-            const unwatched = Math.max(0, a.effectiveTarget - a.effectiveLogged);
-            if (unwatched > 0) {
-              state.carryOvers[dateKey][c.id] += unwatched;
-              totalMoved += unwatched;
-            }
-          });
-
-          if (totalMoved > 0) {
-            saveState();
-            renderApp();
-            showToast(`${formatShortDate(dateKey)} 미수강 ${totalMoved}강이 다음 날로 이월되었습니다.`);
-          }
-        } else if (action === 'undo-carry-over') {
-          const dateKey = actionEl.dataset.date;
-          if (!state.carryOvers[dateKey]) return;
-          state.carryOvers[dateKey] = createEmptyCourseMap();
+          if (!state.lockedDays) state.lockedDays = {};
+          state.lockedDays[dateKey] = true;
           saveState();
           renderApp();
-          showToast(`${formatShortDate(dateKey)} 강의 이월이 취소되었습니다.`);
+          showToast(`${formatShortDate(dateKey)} 마감 완료! 못 들은 강의가 남은 날에만 하루 7시간 한도로 자동 분배되었습니다.`);
+        } else if (action === 'unlock-day') {
+          const dateKey = actionEl.dataset.date;
+          if (!state.lockedDays) return;
+          state.lockedDays[dateKey] = false;
+          saveState();
+          renderApp();
+          showToast(`${formatShortDate(dateKey)} 자동분배가 취소되었습니다.`);
         } else if (action === 'complete-entire-day') {
           const dateKey = actionEl.dataset.date;
           const meta = DEC_DATES.find((m) => m.date === dateKey);
@@ -2307,11 +2499,11 @@
 
         if (type === 'voca') {
           if (field === 'round') state.vocaBase.round = safeInt(val, 3, 1, 99);
-          else if (field === 'done') state.vocaBase.done = safeInt(val, 4, 0, state.vocaBase.total);
+          else if (field === 'done') state.vocaBase.done = safeInt(val, 12, 0, state.vocaBase.total);
           else if (field === 'dailyTarget') state.vocaBase.dailyTarget = safeInt(val, 2, 1, 20);
         } else if (type === 'logic') {
           if (field === 'round') state.logicBase.round = safeInt(val, 1, 1, 99);
-          else if (field === 'done') state.logicBase.done = safeInt(val, 0, 0, state.logicBase.total);
+          else if (field === 'done') state.logicBase.done = safeInt(val, 20, 0, state.logicBase.total);
           else if (field === 'dailyMin') state.logicBase.dailyMin = safeInt(val, 5, 1, 50);
         }
         saveState();
@@ -2403,7 +2595,7 @@
         renderApp();
         resetModal.classList.add('hidden');
         resetModal.classList.remove('flex');
-        showToast('초기 기준 진도(73/222강 · 보카 3회독 4 Day) 상태로 초기화되었습니다.');
+        showToast('12/20 재정비 기준 진도(98/222강 · 보카 3회독 12 Day · 논리 1회독 20문제) 상태로 초기화되었습니다.');
       });
 
       // Boot
